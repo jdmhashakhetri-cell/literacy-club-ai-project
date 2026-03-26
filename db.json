@@ -1,0 +1,198 @@
+{
+  "users": [
+    {
+      "id": "ed05d85f-f08b-4c6b-902d-6ad9fcdc1692",
+      "name": "Admin",
+      "email": "admin@aieduhub.com",
+      "password": "$2a$10$wJaD6sC.608VlRGjSqLo1uZqR7ZqkU40.XNfzsuEfPP3.GSgPdYzG",
+      "role": "admin",
+      "createdAt": "2026-03-24T18:49:38.557Z",
+      "aiScore": null
+    },
+    {
+      "id": "3481c7cf-5dbf-4410-92c8-58a47d25d2ec",
+      "name": "janhavi",
+      "email": "abc@gmail.com",
+      "password": "$2a$10$sgxcql0lOnJy.xZwmICRuu26l1ohdndFZxU2K/KovpOWfuXIEMJtG",
+      "role": "user",
+      "createdAt": "2026-03-24T18:50:57.426Z",
+      "aiScore": null
+    },
+    {
+      "id": "2b2befcf-3616-45b5-aa12-838b8d7b2c0f",
+      "name": "janhavi",
+      "email": "jdmhashakhetri@gmail.com",
+      "password": "$2a$10$Sc2rD8euwmEAVlA50mCz0.hjQF3xuRZf33v7SQ8TtsnnlQ5y8WuJC",
+      "role": "user",
+      "createdAt": "2026-03-24T20:42:12.702Z",
+      "aiScore": null
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "e01a5058-965c-441e-89ca-2bbf035ae763",
+      "userId": "3481c7cf-5dbf-4410-92c8-58a47d25d2ec",
+      "courseId": "intro-ai",
+      "enrolledAt": "2026-03-24T18:51:07.281Z",
+      "completedLessons": [
+        0,
+        1
+      ],
+      "completed": false
+    },
+    {
+      "id": "bac35604-f531-4759-aea9-77bb98ede821",
+      "userId": "3481c7cf-5dbf-4410-92c8-58a47d25d2ec",
+      "courseId": "ai-families",
+      "enrolledAt": "2026-03-24T19:09:33.614Z",
+      "completedLessons": [],
+      "completed": false
+    },
+    {
+      "id": "0338afd7-ef30-45bb-850c-e4748258f684",
+      "userId": "2b2befcf-3616-45b5-aa12-838b8d7b2c0f",
+      "courseId": "intro-ai",
+      "enrolledAt": "2026-03-25T05:29:53.115Z",
+      "completedLessons": [],
+      "completed": false
+    },
+    {
+      "id": "a835552b-8b4e-4288-a5b2-669896bacffc",
+      "userId": "2b2befcf-3616-45b5-aa12-838b8d7b2c0f",
+      "courseId": "ai-families",
+      "enrolledAt": "2026-03-25T05:30:11.412Z",
+      "completedLessons": [],
+      "completed": false
+    }
+  ],
+  "progress": [],
+  "feedback": [
+    {
+      "id": "af1cf584-a372-4b8d-9130-c1ec22c0ccfd",
+      "name": "janhavi",
+      "email": "abc@gmail.com",
+      "message": "i like it",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-24T19:34:59.612Z"
+    },
+    {
+      "id": "8ed7979f-f847-40ba-b300-f89519ccd3cb",
+      "name": "janhavi",
+      "email": "abc@gmail.com",
+      "message": "i like it",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-24T20:15:21.811Z"
+    },
+    {
+      "id": "2ff5826b-99ab-47ab-84ef-07cf089ba493",
+      "name": "jjmjn",
+      "email": "jdmhashakhetri@gmail.com",
+      "message": "gnfjndj",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-24T20:28:36.021Z"
+    },
+    {
+      "id": "75309c2d-49df-48d4-a45c-f5cc72c837ce",
+      "name": "jjmjn",
+      "email": "jdmhashakhetri@gmail.com",
+      "message": "gnfjndj",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-24T20:28:38.898Z"
+    },
+    {
+      "id": "a6c0c100-830f-4a3a-b7c0-61e075d3283f",
+      "name": "huhy",
+      "email": "abc@gmail.com",
+      "message": "hh",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-24T20:29:03.940Z"
+    },
+    {
+      "id": "7871f524-380b-4643-a000-1f230149cc39",
+      "name": "bcnhgjgj",
+      "email": "fiyludstrsr@gmail.com",
+      "message": "how u did this?",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T04:18:53.298Z"
+    },
+    {
+      "id": "e83419b3-5303-41ec-b451-d3c68a9ec030",
+      "name": "bcnhgjgj",
+      "email": "fiyludstrsr@gmail.com",
+      "message": "how u did this?",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T04:18:55.726Z"
+    },
+    {
+      "id": "781f000e-97f2-4976-a49e-58c7c25dc4bb",
+      "name": "bcnhgjgj",
+      "email": "fiyludstrsr@gmail.com",
+      "message": "how u did this?",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T04:18:57.311Z"
+    },
+    {
+      "id": "fd389729-b1b4-4c0c-a07f-beac10b03b18",
+      "name": "bcnhgjgj",
+      "email": "fiyludstrsr@gmail.com",
+      "message": "how u did this?",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T04:18:57.821Z"
+    },
+    {
+      "id": "ae164574-b0f2-4187-8cde-65dbbdfb576d",
+      "name": "bcnhgjgj",
+      "email": "fiyludstrsr@gmail.com",
+      "message": "how u did this?",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T04:18:58.808Z"
+    },
+    {
+      "id": "ce8df31a-3348-454d-8e4e-6b27a754e593",
+      "name": "bcnhgjgj",
+      "email": "fiyludstrsr@gmail.com",
+      "message": "how u did this?",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T04:18:59.034Z"
+    },
+    {
+      "id": "d4563b5c-e558-4a14-9847-42d1773f609c",
+      "name": "bdhgwh",
+      "email": "abc@gmail.com",
+      "message": "bdguifgdi",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T05:24:07.192Z"
+    },
+    {
+      "id": "10f6f82b-6e4f-4016-a5b5-69f9cdcc19d9",
+      "name": "bdhgwh",
+      "email": "abc@gmail.com",
+      "message": "bdguifgdi",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T05:24:08.088Z"
+    },
+    {
+      "id": "36469a61-1922-40ea-ac95-d643f8a742e4",
+      "name": "bdhgwh",
+      "email": "abc@gmail.com",
+      "message": "bdguifgdi",
+      "type": "general",
+      "status": "unread",
+      "submittedAt": "2026-03-25T05:24:09.317Z"
+    }
+  ],
+  "quiz_results": []
+}

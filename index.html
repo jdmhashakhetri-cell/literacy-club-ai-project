@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI Edu Hub — Learn AI the Right Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0b0f1a;
+    --surface: #111827;
+    --card: #161d2e;
+    --accent: #6ee7b7;
+    --accent2: #38bdf8;
+    --gold: #fbbf24;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #1e2d45;
+    --danger: #f87171;
+    --success: #4ade80;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5vw;
+    background: rgba(11,15,26,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--accent); letter-spacing: -0.5px; text-decoration: none; }
+  .logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: 0.9rem; text-decoration: none; transition: color 0.2s; font-weight: 500; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { background: var(--accent); color: #0b0f1a !important; padding: 0.5rem 1.2rem; border-radius: 50px; font-weight: 600 !important; transition: opacity 0.2s !important; }
+  .nav-cta:hover { opacity: 0.85; }
+  .nav-auth-btns { display: flex; gap: 0.75rem; align-items: center; }
+  .btn-nav-login { color: var(--muted); font-size: 0.9rem; background: none; border: 1px solid var(--border); padding: 0.45rem 1.1rem; border-radius: 50px; cursor: pointer; font-family: inherit; font-weight: 500; transition: all 0.2s; }
+  .btn-nav-login:hover { color: var(--text); border-color: var(--accent); }
+  .btn-nav-signup { background: var(--accent); color: #0b0f1a; font-size: 0.9rem; border: none; padding: 0.45rem 1.1rem; border-radius: 50px; cursor: pointer; font-family: inherit; font-weight: 700; transition: opacity 0.2s; }
+  .btn-nav-signup:hover { opacity: 0.85; }
+  .user-pill { display: flex; align-items: center; gap: 0.6rem; background: var(--card); border: 1px solid var(--border); border-radius: 50px; padding: 0.35rem 1rem 0.35rem 0.5rem; cursor: pointer; position: relative; }
+  .user-avatar { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: #0b0f1a; }
+  .user-pill span { font-size: 0.85rem; font-weight: 500; }
+  .user-dropdown { display: none; position: absolute; top: calc(100% + 8px); right: 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; min-width: 180px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.4); z-index: 200; }
+  .user-pill:hover .user-dropdown { display: block; }
+  .user-dropdown a, .user-dropdown button { display: block; width: 100%; padding: 0.75rem 1.2rem; color: var(--text); font-size: 0.88rem; text-decoration: none; background: none; border: none; text-align: left; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+  .user-dropdown a:hover, .user-dropdown button:hover { background: rgba(110,231,183,0.07); color: var(--accent); }
+  .user-dropdown hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8rem 5vw 6rem; position: relative; overflow: hidden; }
+  .hero::after { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(110,231,183,0.08) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%, -50%); animation: pulse 6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: translate(-50%,-50%) scale(1); } 50% { transform: translate(-50%,-50%) scale(1.15); } }
+  .hero-badge { display: inline-block; background: rgba(110,231,183,0.1); border: 1px solid rgba(110,231,183,0.3); color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 0.4rem 1.2rem; border-radius: 50px; margin-bottom: 1.8rem; animation: fadeUp 0.6s ease both; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6vw, 5.5rem); line-height: 1.1; font-weight: 900; margin-bottom: 1.5rem; animation: fadeUp 0.7s 0.1s ease both; }
+  .hero h1 em { font-style: normal; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero p { max-width: 600px; margin: 0 auto 2.5rem; font-size: 1.15rem; color: var(--muted); line-height: 1.75; font-weight: 300; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0f1a; padding: 0.85rem 2.2rem; border-radius: 50px; font-weight: 700; font-size: 1rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px rgba(110,231,183,0.25); display: inline-block; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(110,231,183,0.4); }
+  .btn-outline { border: 1.5px solid var(--border); color: var(--text); padding: 0.85rem 2.2rem; border-radius: 50px; font-weight: 500; font-size: 1rem; text-decoration: none; transition: border-color 0.2s, background 0.2s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--accent); background: rgba(110,231,183,0.05); }
+  .hero-stat { margin-top: 4rem; display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s 0.4s ease both; }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--accent); }
+  .stat span { font-size: 0.85rem; color: var(--muted); font-weight: 400; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 5vw; position: relative; z-index: 1; }
+  .section-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent2); margin-bottom: 1rem; }
+  h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1rem; }
+  .section-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.75; max-width: 560px; font-weight: 300; margin-bottom: 3rem; }
+
+  /* READINESS */
+  .readiness { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .readiness-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1100px; margin: 0 auto; }
+  .checks { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2.5rem; }
+  .checks li { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 0.95rem; line-height: 1.5; }
+  .checks li::before { content: '✓'; color: var(--accent); font-weight: 700; font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .quiz-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 2rem; }
+  .quiz-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem; }
+  .quiz-q { font-size: 0.95rem; color: var(--muted); margin-bottom: 1rem; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.5rem; }
+  .quiz-opt { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 0.7rem 1rem; cursor: pointer; font-size: 0.9rem; transition: border-color 0.2s, background 0.2s; }
+  .quiz-opt:hover, .quiz-opt.selected { border-color: var(--accent); background: rgba(110,231,183,0.07); color: var(--accent); }
+  .quiz-submit { width: 100%; background: var(--accent); color: #0b0f1a; border: none; cursor: pointer; padding: 0.75rem; border-radius: 10px; font-weight: 700; font-size: 0.95rem; transition: opacity 0.2s; font-family: inherit; }
+  .quiz-submit:hover { opacity: 0.85; }
+  .quiz-result { display: none; text-align: center; padding: 1rem 0; }
+  .quiz-result strong { font-size: 1.5rem; color: var(--accent); font-family: 'Playfair Display', serif; }
+  .quiz-result p { color: var(--muted); font-size: 0.9rem; margin-top: 0.4rem; }
+
+  /* COURSES */
+  .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .course-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; cursor: pointer; position: relative; overflow: hidden; }
+  .course-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.25s; }
+  .course-card:hover { transform: translateY(-6px); border-color: rgba(110,231,183,0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .course-card:hover::before { opacity: 1; }
+  .course-tag { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent2); background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.2); padding: 0.3rem 0.8rem; border-radius: 50px; margin-bottom: 1.2rem; }
+  .course-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .course-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.6rem; }
+  .course-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.2rem; }
+  .course-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); }
+  .course-progress-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 1rem; overflow: hidden; }
+  .course-progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; transition: width 0.5s ease; }
+  .course-progress-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.4rem; }
+  .enroll-btn { margin-top: 1rem; width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0f1a; border: none; padding: 0.65rem; border-radius: 10px; font-weight: 700; font-size: 0.88rem; cursor: pointer; font-family: inherit; transition: opacity 0.2s; }
+  .enroll-btn:hover { opacity: 0.85; }
+  .enroll-btn.enrolled { background: rgba(110,231,183,0.1); color: var(--accent); border: 1px solid rgba(110,231,183,0.3); }
+
+  /* HOW IT WORKS */
+  .how { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .how-inner { max-width: 1000px; margin: 0 auto; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .step { text-align: center; padding: 2rem 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); transition: transform 0.2s; }
+  .step:hover { transform: translateY(-4px); }
+  .step-num { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0f1a; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; }
+  .step h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.5rem; }
+  .step p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+  /* FEEDBACK FORM */
+  .feedback-section { background: var(--surface); border-top: 1px solid var(--border); }
+  .feedback-inner { max-width: 640px; margin: 0 auto; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+  .form-input { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.95rem; font-family: inherit; transition: border-color 0.2s; outline: none; }
+  .form-input:focus { border-color: var(--accent); }
+  .form-select { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.95rem; font-family: inherit; outline: none; cursor: pointer; }
+  textarea.form-input { resize: vertical; min-height: 120px; }
+  .form-submit { width: 100%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0f1a; border: none; padding: 0.85rem; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; font-family: inherit; transition: opacity 0.2s; margin-top: 0.5rem; }
+  .form-submit:hover { opacity: 0.85; }
+  .form-msg { text-align: center; padding: 0.75rem; border-radius: 10px; font-size: 0.9rem; margin-top: 1rem; display: none; }
+  .form-msg.success { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.3); color: var(--success); display: block; }
+  .form-msg.error { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); color: var(--danger); display: block; }
+
+  /* FAQ */
+  .faq-inner { max-width: 760px; margin: 0 auto; }
+  .faq-list { display: flex; flex-direction: column; gap: 1rem; }
+  .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .faq-q { width: 100%; background: none; border: none; color: var(--text); text-align: left; padding: 1.2rem 1.5rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: 'DM Sans', sans-serif; }
+  .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); transition: transform 0.3s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.2s; font-size: 0.9rem; color: var(--muted); line-height: 1.75; padding: 0 1.5rem; }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 1.5rem 1.2rem; }
+
+  /* CTA */
+  .cta-section { text-align: center; background: linear-gradient(135deg, rgba(110,231,183,0.06) 0%, rgba(56,189,248,0.06) 100%); border-top: 1px solid var(--border); }
+  .cta-section h2 { margin-bottom: 1rem; }
+  .cta-section p { color: var(--muted); max-width: 500px; margin: 0 auto 2.5rem; font-size: 1rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer { background: var(--surface); border-top: 1px solid var(--border); padding: 3rem 5vw 2rem; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; }
+  .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-top: 0.75rem; max-width: 280px; }
+  footer h4 { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  footer ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  footer a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  footer a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid var(--border); padding: 1.5rem 5vw; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--muted); }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 500; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.active { display: flex; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; width: 100%; max-width: 440px; position: relative; animation: modalIn 0.3s ease; }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; line-height: 1; transition: color 0.2s; }
+  .modal-close:hover { color: var(--text); }
+  .modal h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .modal p.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.8rem; }
+  .modal-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 1.8rem; }
+  .modal-tab { background: none; border: none; color: var(--muted); font-family: inherit; font-size: 0.95rem; font-weight: 600; padding: 0.75rem 1.5rem; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.2s; }
+  .modal-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* DASHBOARD */
+  .dashboard-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(4px); z-index: 400; }
+  .dashboard-panel { position: fixed; top: 0; right: -480px; width: 100%; max-width: 460px; height: 100vh; background: var(--card); border-left: 1px solid var(--border); z-index: 401; transition: right 0.35s cubic-bezier(0.4,0,0.2,1); overflow-y: auto; padding: 2rem; }
+  .dashboard-panel.open { right: 0; }
+  .dashboard-overlay.active { display: block; }
+  .panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .panel-header h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; }
+  .panel-close { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+  .panel-user-info { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+  .panel-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700; color: #0b0f1a; flex-shrink: 0; }
+  .panel-user-name { font-weight: 600; font-size: 1rem; }
+  .panel-user-email { color: var(--muted); font-size: 0.82rem; }
+  .panel-score { display: inline-block; background: rgba(110,231,183,0.1); border: 1px solid rgba(110,231,183,0.3); color: var(--accent); font-size: 0.78rem; font-weight: 600; padding: 0.2rem 0.7rem; border-radius: 50px; margin-top: 0.3rem; }
+  .panel-section-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem; margin-top: 1.5rem; }
+  .enrolled-course-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 0.75rem; }
+  .enrolled-course-name { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.5rem; }
+  .progress-row { display: flex; align-items: center; gap: 0.75rem; }
+  .mini-bar { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .mini-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; }
+  .progress-pct { font-size: 0.8rem; color: var(--accent); font-weight: 600; min-width: 36px; text-align: right; }
+  .completed-badge { font-size: 0.75rem; color: var(--success); background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.25); padding: 0.15rem 0.6rem; border-radius: 50px; margin-left: 0.5rem; }
+  .panel-empty { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.9rem; }
+  .panel-empty a { color: var(--accent); text-decoration: none; }
+
+  /* ADMIN */
+  .admin-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .admin-stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; text-align: center; }
+  .admin-stat-box strong { display: block; font-size: 1.6rem; font-family: 'Playfair Display', serif; color: var(--accent); }
+  .admin-stat-box span { font-size: 0.78rem; color: var(--muted); }
+  .admin-user-row { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+  .admin-user-row:last-child { border: none; }
+  .admin-del-btn { background: rgba(248,113,113,0.1); border: 1px solid rgba(248,113,113,0.3); color: var(--danger); padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.78rem; cursor: pointer; font-family: inherit; transition: background 0.2s; }
+  .admin-del-btn:hover { background: rgba(248,113,113,0.2); }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 0.88rem; font-weight: 500; opacity: 0; transition: all 0.3s; z-index: 1000; box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { border-color: rgba(74,222,128,0.4); color: var(--success); }
+  .toast.error { border-color: rgba(248,113,113,0.4); color: var(--danger); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .readiness-inner { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .nav-links { display: none; }
+    .admin-stats-grid { grid-template-columns: 1fr; }
+  }
+
+  /* LESSON VIEWER */
+  .lesson-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); z-index: 600; overflow-y: auto; }
+  .lesson-overlay.active { display: block; }
+  .lesson-modal { max-width: 1100px; margin: 2rem auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; animation: modalIn 0.3s ease; }
+  .lesson-header { background: linear-gradient(135deg, rgba(110,231,183,0.1), rgba(56,189,248,0.1)); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .lesson-header-left { display: flex; align-items: center; gap: 1rem; }
+  .lesson-course-icon { font-size: 2rem; }
+  .lesson-course-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .lesson-course-tag { font-size: 0.75rem; color: var(--accent2); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 0.2rem; }
+  .lesson-close-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted); width: 36px; height: 36px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+  .lesson-close-btn:hover { color: var(--text); border-color: var(--accent); }
+  .lesson-body { display: grid; grid-template-columns: 280px 1fr; }
+  .lesson-sidebar { background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; max-height: 70vh; }
+  .lesson-sidebar-title { padding: 1rem 1.2rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--surface); z-index: 1; }
+  .lesson-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1.2rem; cursor: pointer; border-bottom: 1px solid rgba(30,45,69,0.5); transition: background 0.15s; }
+  .lesson-item:hover { background: rgba(110,231,183,0.05); }
+  .lesson-item.active { background: rgba(110,231,183,0.08); border-left: 3px solid var(--accent); }
+  .lesson-num { width: 28px; height: 28px; border-radius: 50%; background: var(--border); color: var(--muted); font-size: 0.75rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+  .lesson-item.active .lesson-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0b0f1a; }
+  .lesson-item.completed .lesson-num { background: var(--accent); color: #0b0f1a; }
+  .lesson-item-title { font-size: 0.85rem; line-height: 1.4; color: var(--muted); }
+  .lesson-item.active .lesson-item-title { color: var(--text); font-weight: 600; }
+  .lesson-item.completed .lesson-item-title { color: var(--accent); }
+  .lesson-tick { margin-left: auto; color: var(--accent); font-size: 0.85rem; flex-shrink: 0; }
+  .lesson-content { padding: 2rem; overflow-y: auto; max-height: 70vh; }
+  .lesson-content-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.75rem; }
+  .lesson-content h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1rem; line-height: 1.3; }
+  .lesson-content p { color: var(--muted); line-height: 1.85; font-size: 0.95rem; margin-bottom: 1rem; }
+  .lesson-content h4 { font-size: 1rem; font-weight: 700; color: var(--accent); margin: 1.5rem 0 0.5rem; }
+  .lesson-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; padding: 0; }
+  .lesson-content ul li { font-size: 0.9rem; color: var(--muted); padding-left: 1.2rem; position: relative; line-height: 1.6; }
+  .lesson-content ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .highlight-box { background: rgba(110,231,183,0.07); border: 1px solid rgba(110,231,183,0.2); border-radius: 12px; padding: 1.2rem 1.5rem; margin: 1.5rem 0; }
+  .highlight-box strong { color: var(--accent); display: block; margin-bottom: 0.4rem; font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; }
+  .highlight-box p { color: var(--text) !important; margin: 0 !important; font-size: 0.9rem !important; }
+  .lesson-progress-strip { padding: 0.75rem 1.2rem; background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; }
+  .lesson-progress-strip span { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+  .lesson-progress-strip .lbar { flex: 1; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .lesson-progress-strip .lbar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 0.4s ease; }
+  .lesson-nav-btns { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; border-top: 1px solid var(--border); background: var(--surface); }
+  .lesson-prev-btn { padding: 0.7rem 1.5rem; border-radius: 50px; font-size: 0.9rem; font-weight: 600; cursor: pointer; font-family: inherit; background: none; border: 1px solid var(--border); color: var(--muted); transition: all 0.2s; }
+  .lesson-prev-btn:hover { border-color: var(--accent); color: var(--text); }
+  .lesson-next-btn { padding: 0.7rem 1.8rem; border-radius: 50px; font-size: 0.9rem; font-weight: 700; cursor: pointer; font-family: inherit; background: linear-gradient(135deg, var(--accent), var(--accent2)); border: none; color: #0b0f1a; transition: all 0.2s; }
+  .lesson-next-btn:hover { opacity: 0.85; }
+  .lesson-next-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .lesson-complete-badge { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--success); font-weight: 600; }
+
+  /* YOUTUBE EMBED */
+  .yt-embed-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; margin: 1.5rem 0; border: 1px solid var(--border); }
+  .yt-embed-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; }
+  .yt-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--danger); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem; }
+  .yt-label::before { content: '▶'; }
+
+  @media (max-width: 768px) {
+    .lesson-body { grid-template-columns: 1fr; }
+    .lesson-sidebar { max-height: 200px; }
+    .lesson-modal { margin: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">×</button>
+    <h3 id="modalTitle">Welcome back</h3>
+    <p class="sub" id="modalSub">Sign in to track your AI learning journey.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('login')">Log In</button>
+      <button class="modal-tab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+    <div class="tab-content active" id="tab-login">
+      <div class="form-group"><label>Email</label><input type="email" class="form-input" id="loginEmail" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" class="form-input" id="loginPassword" placeholder="••••••••"/></div>
+      <button class="form-submit" onclick="handleLogin()">Log In →</button>
+      <div class="form-msg" id="loginMsg"></div>
+    </div>
+    <div class="tab-content" id="tab-signup">
+      <div class="form-group"><label>Full Name</label><input type="text" class="form-input" id="signupName" placeholder="Your name"/></div>
+      <div class="form-group"><label>Email</label><input type="email" class="form-input" id="signupEmail" placeholder="you@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" class="form-input" id="signupPassword" placeholder="At least 6 characters"/></div>
+      <button class="form-submit" onclick="handleSignup()">Create Account →</button>
+      <div class="form-msg" id="signupMsg"></div>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard-overlay" id="dashOverlay" onclick="closeDashboard()"></div>
+<div class="dashboard-panel" id="dashPanel">
+  <div class="panel-header">
+    <h3 id="panelTitle">My Dashboard</h3>
+    <button class="panel-close" onclick="closeDashboard()">×</button>
+  </div>
+  <div id="panelContent">Loading...</div>
+</div>
+
+<!-- LESSON VIEWER -->
+<div class="lesson-overlay" id="lessonOverlay">
+  <div class="lesson-modal">
+    <div class="lesson-header">
+      <div class="lesson-header-left">
+        <div class="lesson-course-icon" id="lCourseIcon">🤖</div>
+        <div>
+          <div class="lesson-course-title" id="lCourseTitle">Course</div>
+          <div class="lesson-course-tag" id="lCourseTag">Loading...</div>
+        </div>
+      </div>
+      <button class="lesson-close-btn" onclick="closeLessonViewer()">×</button>
+    </div>
+    <div class="lesson-progress-strip">
+      <span id="lProgressLabel">0 / 0 lessons</span>
+      <div class="lbar"><div class="lbar-fill" id="lBarFill" style="width:0%"></div></div>
+      <span id="lProgressPct">0%</span>
+    </div>
+    <div class="lesson-body">
+      <div class="lesson-sidebar">
+        <div class="lesson-sidebar-title">All Lessons</div>
+        <div id="lessonList"></div>
+      </div>
+      <div class="lesson-content" id="lessonContent">
+        <p>Select a lesson from the left to begin.</p>
+      </div>
+    </div>
+    <div class="lesson-nav-btns">
+      <button class="lesson-prev-btn" id="lPrevBtn" onclick="navigateLesson(-1)">← Previous</button>
+      <div class="lesson-complete-badge" id="lCompleteBadge" style="display:none">🏆 Course Complete!</div>
+      <button class="lesson-next-btn" id="lNextBtn" onclick="navigateLesson(1)">Mark Complete & Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">AI<span>Edu</span>Hub</a>
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#quiz" class="nav-cta">AI Readiness Check</a></li>
+  </ul>
+  <div class="nav-auth-btns" id="navAuth">
+    <button class="btn-nav-login" onclick="openModal('authModal','login')">Log In</button>
+    <button class="btn-nav-signup" onclick="openModal('authModal','signup')">Sign Up Free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">🎓 AI LITERACY CLUB</div>
+    <h1>Learn AI.<br/><em>Shape the Future.</em></h1>
+    <p>A student-driven platform designed to make Artificial Intelligence accessible to learners of all ages — offering hands-on courses, practical tools, and clear guidance.</p>
+    <div class="hero-btns">
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+      <a href="#quiz" class="btn-outline">Take AI Readiness Check</a>
+    </div>
+    <div class="hero-stat">
+      <div class="stat"><strong>4+</strong><span>Courses Available</span></div>
+      <div class="stat"><strong>100%</strong><span>Free to Access</span></div>
+      <div class="stat"><strong>10min</strong><span>Lessons Per Topic</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- READINESS CHECK -->
+<section class="readiness" id="quiz">
+  <div class="readiness-inner">
+    <div>
+      <span class="section-tag">AI Readiness Check</span>
+      <h2>Where do you stand with AI?</h2>
+      <p class="section-sub">Take our 1-minute check to find your AI confidence level and get personalised next steps.</p>
+      <ul class="checks">
+        <li>Discover your <strong>AI Confidence Score</strong> instantly</li>
+        <li>See what topics to focus on next</li>
+        <li>No technical knowledge needed whatsoever</li>
+        <li>Takes about 60 seconds to complete</li>
+      </ul>
+      <a href="#courses" class="btn-primary">Start Learning After Your Check</a>
+    </div>
+    <div class="quiz-card" id="quizCard">
+      <h3>Quick AI Readiness Check</h3>
+      <p class="quiz-q" id="quizQ">Q1: Have you ever used an AI tool (ChatGPT, Gemini, Siri, etc.)?</p>
+      <div class="quiz-opts" id="quizOpts">
+        <div class="quiz-opt" onclick="selectOpt(this)">Yes, regularly</div>
+        <div class="quiz-opt" onclick="selectOpt(this)">Tried it once or twice</div>
+        <div class="quiz-opt" onclick="selectOpt(this)">Heard of it but never tried</div>
+        <div class="quiz-opt" onclick="selectOpt(this)">Never heard of any</div>
+      </div>
+      <button class="quiz-submit" onclick="nextQ()">Next →</button>
+      <div class="quiz-result" id="quizResult">
+        <strong id="scoreLabel">🎉 Intermediate</strong>
+        <p id="scoreDesc">You have a solid foundation! Our AI for Learning course is the perfect next step.</p>
+        <br/>
+        <a href="#courses" class="btn-primary" style="font-size:0.9rem;padding:0.7rem 1.5rem;">View Recommended Courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div style="max-width:1100px;margin:0 auto;">
+    <span class="section-tag">Our Courses</span>
+    <h2>Start learning today</h2>
+    <p class="section-sub">Clear, beginner-friendly courses covering AI fundamentals, ethics, tools, and real-world applications.</p>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div style="text-align:center;">
+      <span class="section-tag">How It Works</span>
+      <h2>Simple. Practical. Effective.</h2>
+      <p class="section-sub" style="margin:0 auto 1rem;">Learn at your own pace with no deadlines or pressure.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">01</div><h4>Sign Up Free</h4><p>Create your account in 30 seconds. No credit card needed.</p></div>
+      <div class="step"><div class="step-num">02</div><h4>Take the Check</h4><p>Find out your AI confidence level and what to focus on first.</p></div>
+      <div class="step"><div class="step-num">03</div><h4>Pick a Course</h4><p>Choose from beginner to advanced — all explained in plain language.</p></div>
+      <div class="step"><div class="step-num">04</div><h4>Learn & Apply</h4><p>Short 10-minute lessons. Practical exercises. Real-world knowledge.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="feedback-section" id="contact">
+  <div class="feedback-inner">
+    <span class="section-tag">Get In Touch</span>
+    <h2>Send us a message</h2>
+    <p class="section-sub">Questions, suggestions, or feedback — we'd love to hear from you.</p>
+    <div class="form-group"><label>Your Name</label><input type="text" class="form-input" id="fbName" placeholder="Your full name"/></div>
+    <div class="form-group"><label>Email Address</label><input type="email" class="form-input" id="fbEmail" placeholder="you@example.com"/></div>
+    <div class="form-group">
+      <label>Message Type</label>
+      <select class="form-select" id="fbType">
+        <option value="general">General Enquiry</option>
+        <option value="course">Course Question</option>
+        <option value="bug">Bug Report</option>
+        <option value="suggestion">Suggestion</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Message</label><textarea class="form-input" id="fbMessage" placeholder="Write your message here…"></textarea></div>
+    <button class="form-submit" onclick="submitFeedback()">Send Message →</button>
+    <div class="form-msg" id="fbMsg"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <span class="section-tag">FAQ</span>
+    <h2>Common Questions</h2>
+    <p class="section-sub">Everything you need to know before getting started.</p>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is AI Edu Hub?</button><div class="faq-a">AI Edu Hub is a student-built educational platform that makes Artificial Intelligence accessible to everyone — from school students to working professionals and parents.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need any coding or tech background?</button><div class="faq-a">Absolutely not. Our courses are designed for everyday learners. We use real-life examples and plain language throughout.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How long does each course take?</button><div class="faq-a">Each lesson takes around 10–15 minutes, and you can learn at your own pace. Most courses can be completed in a few evenings.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is this platform really free?</button><div class="faq-a">Yes! This is a college project and all content is freely available.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Who built AI Edu Hub?</button><div class="faq-a">AI Edu Hub was built as a college project demonstrating full-stack web development including Node.js, Express, REST APIs, and frontend design.</div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I track my progress?</button><div class="faq-a">Yes! Create a free account and enrol in any course. Your progress is saved automatically as you complete lessons.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <span class="section-tag">Get Started</span>
+  <h2>Ready to understand AI?</h2>
+  <p>Join learners building confidence with AI — one lesson at a time. No experience required.</p>
+  <div class="hero-btns">
+    <a href="#quiz" class="btn-primary">Take the Free Readiness Check</a>
+    <a href="#courses" class="btn-outline">Browse All Courses</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="logo">AI<span>Edu</span>Hub</a>
+    <p>A student-built platform helping people of all ages build confidence with Artificial Intelligence. Created as a college project.</p>
+  </div>
+  <div>
+    <h4>Quick Links</h4>
+    <ul>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#quiz">AI Readiness Check</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Topics</h4>
+    <ul>
+      <li><a href="#">Intro to AI</a></li>
+      <li><a href="#">AI Ethics</a></li>
+      <li><a href="#">AI for Students</a></li>
+      <li><a href="#">AI for Families</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 AI Edu Hub — College Project</span>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+//  CONFIG
+// ══════════════════════════════════════════════
+const IS_FILE_PROTOCOL = window.location.protocol === 'file:';
+const API = IS_FILE_PROTOCOL ? 'http://localhost:3000/api' : '/api';
+
+if (IS_FILE_PROTOCOL) {
+  document.addEventListener('DOMContentLoaded', () => {
+    const banner = document.createElement('div');
+    banner.style.cssText = `position:fixed;top:0;left:0;right:0;z-index:9999;background:#fbbf24;color:#0b0f1a;padding:0.7rem 1.5rem;text-align:center;font-size:0.88rem;font-weight:600;font-family:'DM Sans',sans-serif;`;
+    banner.innerHTML = `⚠️ You are opening this file directly. To use Login/Signup, run: <code style="background:rgba(0,0,0,0.15);padding:0.2rem 0.5rem;border-radius:4px;">npm install && npm start</code> then open <strong>http://localhost:3000</strong> <button onclick="this.parentElement.remove()" style="margin-left:1rem;background:rgba(0,0,0,0.15);border:none;padding:0.3rem 0.8rem;border-radius:20px;cursor:pointer;font-weight:700;">✕</button>`;
+    document.body.prepend(banner);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  AUTH STATE  — FIX: cachedEnrollments is global
+// ══════════════════════════════════════════════
+let currentUser = null;
+let authToken = localStorage.getItem('aeh_token');
+let cachedEnrollments = []; // ✅ GLOBAL — fixes lesson viewer bug
+
+async function apiFetch(path, opts = {}) {
+  const headers = { 'Content-Type': 'application/json', ...opts.headers };
+  if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+  let res;
+  try {
+    res = await fetch(API + path, { ...opts, headers });
+  } catch {
+    throw new Error('⚠️ Cannot connect to server. Make sure you have run "npm install && npm start" then open http://localhost:3000');
+  }
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) throw new Error('⚠️ Server returned an unexpected response.');
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+  return data;
+}
+
+async function init() {
+  if (authToken) {
+    try {
+      const data = await apiFetch('/auth/me');
+      currentUser = data.user;
+      cachedEnrollments = data.enrollments || []; // ✅ cache on load
+      renderNav();
+      renderCourses(cachedEnrollments);
+    } catch {
+      authToken = null;
+      localStorage.removeItem('aeh_token');
+      renderNav();
+      renderCourses([]);
+    }
+  } else {
+    renderNav();
+    renderCourses([]);
+  }
+}
+
+function renderNav() {
+  const el = document.getElementById('navAuth');
+  if (currentUser) {
+    const initials = currentUser.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+    el.innerHTML = `
+      <div class="user-pill">
+        <div class="user-avatar">${initials}</div>
+        <span>${currentUser.name.split(' ')[0]}</span>
+        <div class="user-dropdown">
+          <a href="#" onclick="openDashboard();return false;">📊 My Dashboard</a>
+          ${currentUser.role === 'admin' ? '<a href="#" onclick="openAdminPanel();return false;">⚙️ Admin Panel</a>' : ''}
+          <hr/>
+          <button onclick="logout()">Log Out</button>
+        </div>
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <button class="btn-nav-login" onclick="openModal('authModal','login')">Log In</button>
+      <button class="btn-nav-signup" onclick="openModal('authModal','signup')">Sign Up Free</button>`;
+  }
+}
+
+// ══════════════════════════════════════════════
+//  AUTH
+// ══════════════════════════════════════════════
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const msg = document.getElementById('loginMsg');
+  msg.className = 'form-msg';
+  try {
+    const data = await apiFetch('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+    authToken = data.token;
+    localStorage.setItem('aeh_token', authToken);
+    currentUser = data.user;
+    closeModal('authModal');
+    renderNav();
+    toast('Welcome back, ' + data.user.name + '! 🎉', 'success');
+    const me = await apiFetch('/auth/me');
+    cachedEnrollments = me.enrollments || []; // ✅ update cache
+    renderCourses(cachedEnrollments);
+  } catch (e) { msg.textContent = e.message; msg.className = 'form-msg error'; }
+}
+
+async function handleSignup() {
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+  const msg = document.getElementById('signupMsg');
+  msg.className = 'form-msg';
+  if (password.length < 6) { msg.textContent = 'Password must be at least 6 characters.'; msg.className = 'form-msg error'; return; }
+  try {
+    const data = await apiFetch('/auth/signup', { method: 'POST', body: JSON.stringify({ name, email, password }) });
+    authToken = data.token;
+    localStorage.setItem('aeh_token', authToken);
+    currentUser = data.user;
+    cachedEnrollments = [];
+    closeModal('authModal');
+    renderNav();
+    toast('Account created! Welcome to AI Edu Hub 🎓', 'success');
+    renderCourses([]);
+  } catch (e) { msg.textContent = e.message; msg.className = 'form-msg error'; }
+}
+
+function logout() {
+  authToken = null; currentUser = null; cachedEnrollments = [];
+  localStorage.removeItem('aeh_token');
+  renderNav(); renderCourses([]);
+  toast('Logged out. See you soon!');
+}
+
+// ══════════════════════════════════════════════
+//  COURSES
+// ══════════════════════════════════════════════
+const COURSES_DATA = [
+  { id: 'intro-ai',     tag: 'Beginners',    icon: '🤖', title: 'Introduction to AI',          desc: 'Understand what AI really is, how machine learning works, and why it\'s reshaping every industry around us.',                                                             lessons: 18, duration: '3 hrs' },
+  { id: 'ai-families',  tag: 'Families',     icon: '👨‍👩‍👧', title: 'AI for Parents & Families',    desc: 'Practical guidance to help parents support their children with AI tools in education — without needing a tech background.',                                            lessons: 20, duration: '4 hrs' },
+  { id: 'ai-learning',  tag: 'Students 13+', icon: '📚', title: 'AI for Smarter Learning',      desc: 'Use AI as your personal study partner — boost comprehension, fight procrastination, and learn any subject faster.',                                                      lessons: 17, duration: '3.5 hrs' },
+  { id: 'ai-ethics',    tag: 'Advanced',     icon: '⚖️', title: 'AI Ethics & Responsibility',   desc: 'Explore the social implications of AI — bias, privacy, misinformation, and how we build a responsible AI future.',                                                       lessons: 22, duration: '5 hrs' }
+];
+
+function renderCourses(enrollments = []) {
+  cachedEnrollments = enrollments; // ✅ always keep cache in sync
+  const grid = document.getElementById('coursesGrid');
+  grid.innerHTML = COURSES_DATA.map(c => {
+    const enr = enrollments.find(e => e.courseId === c.id);
+    const pct = enr ? Math.round((enr.completedLessons.length / c.lessons) * 100) : 0;
+    const enrolled = !!enr;
+    const completed = enr?.completed;
+    return `<div class="course-card" data-id="${c.id}">
+      <div class="course-tag">${c.tag}</div>
+      <div class="course-icon">${c.icon}</div>
+      <h3>${c.title}</h3>
+      <p>${c.desc}</p>
+      <div class="course-meta"><span>📖 ${c.lessons} Lessons</span><span>⏱ ${c.duration}</span></div>
+      ${enrolled ? `
+        <div class="course-progress-bar"><div class="course-progress-fill" style="width:${pct}%"></div></div>
+        <div class="course-progress-label">${pct}% complete${completed ? ' ✅' : ''}</div>
+        <button class="enroll-btn enrolled" onclick="openLessonViewer('${c.id}')">
+          ${completed ? '✅ Review Course' : `▶ Continue Lesson ${enr.completedLessons.length + 1}`}
+        </button>` : `
+        <button class="enroll-btn" onclick="handleEnroll('${c.id}')">
+          ${currentUser ? '+ Enrol Now' : '🔒 Sign Up to Enrol'}
+        </button>`}
+    </div>`;
+  }).join('');
+
+  document.querySelectorAll('.course-card').forEach((el, i) => {
+    el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    el.style.transitionDelay = (i * 0.08) + 's';
+    observer.observe(el);
+  });
+}
+
+async function handleEnroll(courseId) {
+  if (!currentUser) { openModal('authModal', 'signup'); toast('Create a free account to enrol in courses!'); return; }
+  try {
+    await apiFetch(`/courses/${courseId}/enroll`, { method: 'POST' });
+    toast('Enrolled successfully! 🎉', 'success');
+    const me = await apiFetch('/auth/me');
+    cachedEnrollments = me.enrollments || [];
+    renderCourses(cachedEnrollments);
+  } catch (e) {
+    if (e.message === 'Already enrolled.') toast('You\'re already enrolled in this course.');
+    else toast(e.message, 'error');
+  }
+}
+
+// ══════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════
+const questions = [
+  { q: "Q1: Have you ever used an AI tool (ChatGPT, Gemini, Siri, etc.)?", opts: ["Yes, regularly","Tried it once or twice","Heard of it but never tried","Never heard of any"] },
+  { q: "Q2: Can you explain what 'machine learning' means?", opts: ["Yes, in detail","Roughly understand it","I've heard the term","No idea"] },
+  { q: "Q3: How comfortable are you discussing AI safety or ethics?", opts: ["Very comfortable","Somewhat comfortable","Not really","I've never thought about it"] }
+];
+let currentQ = 0, score = 0;
+const scores = [[3,2,1,0],[3,2,1,0],[3,2,1,0]];
+const answers = [];
+
+function selectOpt(el) { document.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('selected')); el.classList.add('selected'); }
+function nextQ() {
+  const selected = document.querySelector('.quiz-opt.selected');
+  if (!selected) return;
+  const idx = [...document.querySelectorAll('.quiz-opt')].indexOf(selected);
+  score += scores[currentQ][idx]; answers.push({ q: currentQ, a: idx }); currentQ++;
+  if (currentQ < questions.length) {
+    document.getElementById('quizQ').textContent = questions[currentQ].q;
+    document.getElementById('quizOpts').innerHTML = questions[currentQ].opts.map(o => `<div class="quiz-opt" onclick="selectOpt(this)">${o}</div>`).join('');
+  } else { showResult(); }
+}
+async function showResult() {
+  document.getElementById('quizOpts').style.display = 'none';
+  document.querySelector('.quiz-submit').style.display = 'none';
+  document.getElementById('quizQ').style.display = 'none';
+  const res = document.getElementById('quizResult'); res.style.display = 'block';
+  let level, label, desc;
+  if (score >= 7) { level='AI Savvy'; label='🏆 AI Savvy!'; desc="You're already ahead. Try our AI Ethics course to deepen your knowledge."; }
+  else if (score >= 4) { level='Intermediate'; label='🎯 Intermediate'; desc="Great foundation! Our 'AI for Smarter Learning' course is your ideal next step."; }
+  else { level='Beginner'; label='🌱 Beginner — Perfect!'; desc="You're in the right place. Start with 'Introduction to AI' — no experience needed."; }
+  document.getElementById('scoreLabel').textContent = label;
+  document.getElementById('scoreDesc').textContent = desc;
+  try { await apiFetch('/quiz/save', { method: 'POST', body: JSON.stringify({ score, level, answers }) }); } catch (_) {}
+}
+
+// ══════════════════════════════════════════════
+//  FEEDBACK
+// ══════════════════════════════════════════════
+async function submitFeedback() {
+  const name = document.getElementById('fbName').value.trim();
+  const email = document.getElementById('fbEmail').value.trim();
+  const message = document.getElementById('fbMessage').value.trim();
+  const type = document.getElementById('fbType').value;
+  const msg = document.getElementById('fbMsg');
+  if (!name || !email || !message) { msg.textContent = 'Please fill in all fields.'; msg.className = 'form-msg error'; return; }
+  try {
+    const data = await apiFetch('/feedback', { method: 'POST', body: JSON.stringify({ name, email, message, type }) });
+    msg.textContent = data.message; msg.className = 'form-msg success';
+    document.getElementById('fbName').value = ''; document.getElementById('fbEmail').value = ''; document.getElementById('fbMessage').value = '';
+  } catch (e) { msg.textContent = e.message; msg.className = 'form-msg error'; }
+}
+
+// ══════════════════════════════════════════════
+//  DASHBOARD
+// ══════════════════════════════════════════════
+async function openDashboard() {
+  if (!currentUser) return;
+  document.getElementById('dashOverlay').classList.add('active');
+  document.getElementById('dashPanel').classList.add('open');
+  document.getElementById('panelTitle').textContent = 'My Dashboard';
+  try {
+    const data = await apiFetch('/auth/me');
+    const { user, enrollments } = data;
+    const initials = user.name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+    const enrolled = enrollments.map(e => {
+      const course = COURSES_DATA.find(c => c.id === e.courseId);
+      const pct = Math.round((e.completedLessons.length / (course?.lessons || 1)) * 100);
+      return `<div class="enrolled-course-item">
+        <div class="enrolled-course-name">${course?.icon||''} ${course?.title||e.courseId}${e.completed?'<span class="completed-badge">Completed</span>':''}</div>
+        <div class="progress-row"><div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div><span class="progress-pct">${pct}%</span></div>
+      </div>`;
+    }).join('');
+    document.getElementById('panelContent').innerHTML = `
+      <div class="panel-user-info">
+        <div class="panel-avatar">${initials}</div>
+        <div><div class="panel-user-name">${user.name}</div><div class="panel-user-email">${user.email}</div>${user.aiScore?`<div class="panel-score">${user.aiScore}</div>`:''}</div>
+      </div>
+      <div class="panel-section-title">My Courses (${enrollments.length})</div>
+      ${enrolled||'<div class="panel-empty">No courses yet. <a href="#courses" onclick="closeDashboard()">Browse courses →</a></div>'}
+      <div class="panel-section-title">Stats</div>
+      <div class="admin-stats-grid" style="margin-bottom:0">
+        <div class="admin-stat-box"><strong>${enrollments.length}</strong><span>Enrolled</span></div>
+        <div class="admin-stat-box"><strong>${enrollments.filter(e=>e.completed).length}</strong><span>Completed</span></div>
+      </div>`;
+  } catch { document.getElementById('panelContent').innerHTML = '<p style="color:var(--danger)">Failed to load dashboard.</p>'; }
+}
+
+async function openAdminPanel() {
+  document.getElementById('dashOverlay').classList.add('active');
+  document.getElementById('dashPanel').classList.add('open');
+  document.getElementById('panelTitle').textContent = '⚙️ Admin Panel';
+  document.getElementById('panelContent').innerHTML = 'Loading...';
+  try {
+    const [statsData, feedbackData] = await Promise.all([apiFetch('/admin/stats'), apiFetch('/feedback')]);
+    const { stats, recentUsers, coursePopularity } = statsData;
+    const courseLabels = { 'intro-ai':'🤖 Intro AI','ai-families':'👨‍👩‍👧 Families','ai-learning':'📚 Learning','ai-ethics':'⚖️ Ethics' };
+    const popular = Object.entries(coursePopularity).sort((a,b)=>b[1]-a[1]).map(([id,cnt])=>`<div class="admin-user-row"><span>${courseLabels[id]||id}</span><span style="color:var(--accent)">${cnt} enrolments</span></div>`).join('')||'<p style="color:var(--muted);font-size:0.85rem">No enrolments yet.</p>';
+    const users = recentUsers.map(u=>`<div class="admin-user-row"><div><div style="font-weight:600;font-size:0.88rem">${u.name}</div><div style="font-size:0.78rem;color:var(--muted)">${u.email}</div></div><button class="admin-del-btn" onclick="deleteUser('${u.id}')">Delete</button></div>`).join('');
+    const unread = feedbackData.feedback.filter(f=>f.status==='unread');
+    document.getElementById('panelContent').innerHTML = `
+      <div class="admin-stats-grid">
+        <div class="admin-stat-box"><strong>${stats.totalUsers}</strong><span>Users</span></div>
+        <div class="admin-stat-box"><strong>${stats.totalEnrollments}</strong><span>Enrolments</span></div>
+        <div class="admin-stat-box"><strong>${stats.completedCourses}</strong><span>Completions</span></div>
+        <div class="admin-stat-box"><strong>${stats.quizzesTaken}</strong><span>Quizzes</span></div>
+      </div>
+      <div class="panel-section-title">Course Popularity</div>${popular}
+      <div class="panel-section-title">Recent Users</div>${users||'<p style="color:var(--muted);font-size:0.85rem">No users yet.</p>'}
+      <div class="panel-section-title">Unread Messages (${unread.length})</div>
+      ${unread.slice(0,3).map(f=>`<div class="enrolled-course-item"><div style="font-weight:600;font-size:0.88rem">${f.name} — <span style="color:var(--muted);font-weight:400">${f.type}</span></div><div style="font-size:0.82rem;color:var(--muted);margin-top:0.3rem">${f.message.slice(0,80)}${f.message.length>80?'…':''}</div><button onclick="markRead('${f.id}')" style="margin-top:0.5rem;background:none;border:1px solid var(--border);color:var(--muted);padding:0.3rem 0.7rem;border-radius:6px;font-size:0.78rem;cursor:pointer">Mark Read</button></div>`).join('')||'<p style="color:var(--muted);font-size:0.85rem">No unread messages.</p>'}`;
+  } catch (e) { document.getElementById('panelContent').innerHTML = `<p style="color:var(--danger)">${e.message}</p>`; }
+}
+
+async function deleteUser(id) {
+  if (!confirm('Delete this user? This cannot be undone.')) return;
+  try { await apiFetch(`/admin/users/${id}`, { method: 'DELETE' }); toast('User deleted.', 'success'); openAdminPanel(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+async function markRead(id) {
+  try { await apiFetch(`/feedback/${id}/read`, { method: 'PATCH' }); toast('Marked as read.'); openAdminPanel(); }
+  catch (e) { toast(e.message, 'error'); }
+}
+function closeDashboard() {
+  document.getElementById('dashOverlay').classList.remove('active');
+  document.getElementById('dashPanel').classList.remove('open');
+}
+
+// ══════════════════════════════════════════════
+//  MODAL
+// ══════════════════════════════════════════════
+function openModal(id, tab) { document.getElementById(id).classList.add('active'); if (tab) switchTab(tab); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function switchTab(tab) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelector(`[onclick="switchTab('${tab}')"]`).classList.add('active');
+  document.getElementById(`tab-${tab}`).classList.add('active');
+}
+document.getElementById('authModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal('authModal'); });
+
+// ══════════════════════════════════════════════
+//  FAQ
+// ══════════════════════════════════════════════
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ══════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════
+let toastTimer;
+function toast(msg, type = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.className = `toast show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// ══════════════════════════════════════════════
+//  SCROLL ANIMATION
+// ══════════════════════════════════════════════
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.step, .faq-item').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+
+// ══════════════════════════════════════════════
+//  LESSON CONTENT WITH YOUTUBE VIDEOS
+//  Each lesson has: title, body (HTML), videoId (YouTube embed)
+// ══════════════════════════════════════════════
+const LESSON_CONTENT = {
+  'intro-ai': [
+    {
+      title: 'What is Artificial Intelligence?',
+      videoId: 'ad79nYk2keg',
+      body: `<div class="lesson-content-tag">Lesson 1 · Introduction</div><h2>What is Artificial Intelligence?</h2>
+<p>Artificial Intelligence (AI) is the simulation of human intelligence by computer systems. It refers to machines that can perform tasks that would normally require human thinking — like understanding language, recognising images, making decisions, and solving problems.</p>
+<p>AI is not a single technology. It is an umbrella term for a collection of techniques, methods, and tools that allow computers to learn from experience, adapt to new inputs, and perform human-like tasks.</p>
+<h4>Key Ideas</h4><ul>
+<li>AI systems learn from data rather than being manually programmed for every task</li>
+<li>AI can perceive its environment (images, text, sound) and take actions</li>
+<li>AI does not mean robots — it includes software like recommendation engines, chatbots, and spam filters</li>
+<li>Modern AI is powered by something called machine learning</li></ul>
+<div class="highlight-box"><strong>💡 Simple Definition</strong><p>AI is a way of making computers smart enough to do things that usually need a human brain.</p></div>`
+    },
+    {
+      title: 'Brief History of AI',
+      videoId: 'UwsrzCVZAb8',
+      body: `<div class="lesson-content-tag">Lesson 2 · History</div><h2>Brief History of AI</h2>
+<p>AI has been in development for over 70 years, going through periods of great excitement and "AI winters" where progress slowed dramatically.</p>
+<h4>Key Milestones</h4><ul>
+<li><strong>1950</strong> — Alan Turing proposes the Turing Test to measure machine intelligence</li>
+<li><strong>1956</strong> — The term "Artificial Intelligence" is coined at the Dartmouth Conference</li>
+<li><strong>1997</strong> — IBM's Deep Blue defeats world chess champion Garry Kasparov</li>
+<li><strong>2011</strong> — IBM Watson wins Jeopardy! against human champions</li>
+<li><strong>2016</strong> — Google DeepMind's AlphaGo defeats the world Go champion</li>
+<li><strong>2022</strong> — ChatGPT launches and reaches 100 million users in 2 months</li></ul>
+<div class="highlight-box"><strong>💡 Key Insight</strong><p>Every major breakthrough in AI has come when computing power, data availability, and new algorithms all aligned at the right time.</p></div>`
+    },
+    {
+      title: 'How Machine Learning Works',
+      videoId: 'HgBpFaATdoA',
+      body: `<div class="lesson-content-tag">Lesson 3 · Core Concepts</div><h2>How Machine Learning Works</h2>
+<p>Machine Learning (ML) is the most important branch of AI today. Instead of programming rules manually, we feed a machine lots of examples and it figures out the rules itself.</p>
+<p>Think of it like teaching a child to recognise a cat. You don't explain the rules — you show them hundreds of pictures of cats and not-cats, and they learn to tell the difference.</p>
+<h4>The 3 Steps of Machine Learning</h4><ul>
+<li><strong>Data</strong> — Collect thousands or millions of examples</li>
+<li><strong>Training</strong> — The algorithm analyses the data and finds patterns</li>
+<li><strong>Prediction</strong> — The trained model makes predictions on new, unseen data</li></ul>
+<div class="highlight-box"><strong>💡 Real Example</strong><p>Gmail's spam filter learned what spam looks like by analysing millions of emails. It was not manually programmed with spam rules — it discovered them itself.</p></div>`
+    },
+    {
+      title: 'Types of AI: Narrow vs General',
+      videoId: 'oV74Najm6Nc',
+      body: `<div class="lesson-content-tag">Lesson 4 · AI Types</div><h2>Types of AI: Narrow vs General</h2>
+<p>Not all AI is the same. There is a big difference between the AI that exists today and the AI that science fiction imagines.</p>
+<h4>Narrow AI (ANI)</h4><p>Designed to do one specific task extremely well. All AI that exists today is Narrow AI.</p><ul>
+<li>Chess-playing AI — brilliant at chess, useless at anything else</li>
+<li>Face recognition — identifies faces but cannot understand speech</li>
+<li>ChatGPT — generates text but cannot drive a car</li></ul>
+<h4>General AI (AGI)</h4><p>Hypothetical AI that can perform any intellectual task a human can. It does not exist yet.</p>
+<div class="highlight-box"><strong>💡 Key Point</strong><p>Despite what movies suggest, there is no AI today that is conscious, self-aware, or capable of truly independent thought. All current AI is Narrow AI.</p></div>`
+    },
+    {
+      title: 'Neural Networks Explained Simply',
+      videoId: 'aircAruvnKk',
+      body: `<div class="lesson-content-tag">Lesson 5 · Deep Learning</div><h2>Neural Networks Explained Simply</h2>
+<p>Neural networks are the technology behind most modern AI breakthroughs. They are loosely inspired by how the human brain works — using layers of connected nodes to process information.</p>
+<h4>How it Works</h4><ul>
+<li>Data enters through an <strong>input layer</strong> (e.g. pixels of an image)</li>
+<li>It passes through <strong>hidden layers</strong> that detect patterns (edges, shapes, colours)</li>
+<li>The <strong>output layer</strong> gives the final answer (e.g. "this is a cat")</li>
+<li>The network adjusts its connections every time it makes a mistake</li></ul>
+<div class="highlight-box"><strong>💡 Analogy</strong><p>Think of a neural network like a team of specialists. The first person looks for edges, the second looks for shapes, the third recognises objects. Each layer builds on the previous one.</p></div>`
+    },
+    {
+      title: 'Supervised Learning',
+      videoId: 'VNKUNdFVQkU',
+      body: `<div class="lesson-content-tag">Lesson 6 · Learning Types</div><h2>Supervised Learning</h2>
+<p>Supervised learning is the most common type of machine learning. The algorithm is trained on labelled data — examples where the correct answer is already known.</p>
+<h4>Common Examples</h4><ul>
+<li>Email spam detection — emails labelled "spam" or "not spam"</li>
+<li>Medical diagnosis — X-rays labelled "cancer" or "no cancer"</li>
+<li>House price prediction — houses with known prices as training data</li>
+<li>Sentiment analysis — reviews labelled "positive" or "negative"</li></ul>`
+    },
+    {
+      title: 'Unsupervised Learning',
+      videoId: 'jAA2g9IZmrc',
+      body: `<div class="lesson-content-tag">Lesson 7 · Learning Types</div><h2>Unsupervised Learning</h2>
+<p>In unsupervised learning, the algorithm is given data with no labels and must find its own patterns and structure within it.</p>
+<h4>Use Cases</h4><ul>
+<li><strong>Clustering</strong> — grouping customers by purchasing behaviour</li>
+<li><strong>Anomaly Detection</strong> — finding unusual transactions (fraud detection)</li>
+<li><strong>Topic Modelling</strong> — discovering themes in a large document collection</li></ul>
+<div class="highlight-box"><strong>💡 Key Difference</strong><p>Supervised learning needs a teacher. Unsupervised learning explores on its own.</p></div>`
+    },
+    {
+      title: 'Real-World AI Applications',
+      videoId: 'mJeNghZXtMo',
+      body: `<div class="lesson-content-tag">Lesson 8 · Applications</div><h2>Real-World AI Applications</h2>
+<p>AI is already embedded in most digital products you use every day, often invisibly.</p>
+<h4>Entertainment & Media</h4><ul><li>Netflix and YouTube recommendation engines</li><li>Spotify song suggestions</li></ul>
+<h4>Communication</h4><ul><li>Gmail smart compose and spam filtering</li><li>Google Translate</li><li>Voice assistants — Siri, Alexa, Google Assistant</li></ul>
+<h4>Commerce</h4><ul><li>Amazon product recommendations</li><li>Fraud detection on credit card transactions</li></ul>`
+    },
+    {
+      title: 'AI in Healthcare',
+      videoId: 'UZDiGooFs54',
+      body: `<div class="lesson-content-tag">Lesson 9 · Industry Applications</div><h2>AI in Healthcare</h2>
+<p>Healthcare is one of the most exciting and high-stakes areas for AI. AI is already saving lives and improving diagnostics in measurable ways.</p>
+<h4>Current Applications</h4><ul>
+<li><strong>Medical Imaging</strong> — AI detects cancer in X-rays and MRIs with accuracy matching radiologists</li>
+<li><strong>Drug Discovery</strong> — AI models predict how molecules interact, speeding up new drug development</li>
+<li><strong>Personalised Medicine</strong> — AI analyses genetic data to recommend tailored treatments</li>
+<li><strong>Mental Health</strong> — Chatbots provide accessible mental health support</li></ul>
+<div class="highlight-box"><strong>💡 Landmark Example</strong><p>Google DeepMind's AI detected over 50 eye diseases from retinal scans with accuracy comparable to world-leading ophthalmologists.</p></div>`
+    },
+    {
+      title: 'AI in Finance',
+      videoId: 'E2tB7CkyOWs',
+      body: `<div class="lesson-content-tag">Lesson 10 · Industry Applications</div><h2>AI in Finance</h2>
+<p>The financial industry was one of the earliest adopters of AI and continues to be one of the heaviest users.</p>
+<h4>Key Applications</h4><ul>
+<li><strong>Fraud Detection</strong> — Real-time analysis of every transaction to flag unusual patterns</li>
+<li><strong>Algorithmic Trading</strong> — AI systems execute thousands of trades per second</li>
+<li><strong>Credit Scoring</strong> — More accurate and faster loan approval decisions</li>
+<li><strong>Robo-advisors</strong> — Automated investment portfolio management</li></ul>`
+    },
+    {
+      title: 'AI in Education',
+      videoId: 'hJP5GqnTrNo',
+      body: `<div class="lesson-content-tag">Lesson 11 · Industry Applications</div><h2>AI in Education</h2>
+<p>AI is beginning to transform how people learn, making education more personalised, accessible, and effective.</p>
+<h4>Current Tools</h4><ul>
+<li><strong>Khan Academy Khanmigo</strong> — An AI tutor that guides students using the Socratic method</li>
+<li><strong>Duolingo</strong> — Adapts language learning difficulty in real time</li>
+<li><strong>Grammarly</strong> — AI writing assistant for grammar, style, and clarity</li>
+<li><strong>ChatGPT</strong> — Used by students worldwide for explanations and practice questions</li></ul>`
+    },
+    {
+      title: 'Natural Language Processing',
+      videoId: 'CMrHM8a3hqw',
+      body: `<div class="lesson-content-tag">Lesson 12 · Core Technology</div><h2>Natural Language Processing</h2>
+<p>Natural Language Processing (NLP) is the branch of AI that deals with understanding and generating human language — text and speech.</p>
+<h4>What NLP Powers</h4><ul>
+<li>ChatGPT and other large language models</li>
+<li>Google Translate</li>
+<li>Voice assistants like Siri and Alexa</li>
+<li>Autocomplete on your phone keyboard</li>
+<li>Customer service chatbots</li></ul>`
+    },
+    {
+      title: 'Computer Vision Basics',
+      videoId: 'OcycT1Jwsns',
+      body: `<div class="lesson-content-tag">Lesson 13 · Core Technology</div><h2>Computer Vision Basics</h2>
+<p>Computer Vision teaches machines to interpret and understand visual information — images and video.</p>
+<h4>Applications</h4><ul>
+<li><strong>Face Recognition</strong> — Unlocking your phone, tagging photos</li>
+<li><strong>Object Detection</strong> — Self-driving cars identifying pedestrians and signs</li>
+<li><strong>Medical Imaging</strong> — Detecting tumours in scans</li>
+<li><strong>Quality Control</strong> — Factory cameras inspecting products for defects</li></ul>
+<div class="highlight-box"><strong>💡 How it Works</strong><p>Computer vision models are trained on millions of labelled images. They learn to detect edges, textures, and shapes, then combine these into higher-level concepts.</p></div>`
+    },
+    {
+      title: 'AI Tools You Can Use Today',
+      videoId: 'QmqxGCR3sGc',
+      body: `<div class="lesson-content-tag">Lesson 14 · Practical Tools</div><h2>AI Tools You Can Use Today</h2>
+<p>You do not need to be an engineer to use powerful AI tools. Here is a practical guide:</p>
+<h4>Writing & Research</h4><ul>
+<li><strong>ChatGPT</strong> (chat.openai.com) — General purpose AI assistant</li>
+<li><strong>Claude</strong> (claude.ai) — Excellent for long documents and analysis</li>
+<li><strong>Perplexity</strong> (perplexity.ai) — AI-powered search with citations</li></ul>
+<h4>Image Generation</h4><ul>
+<li><strong>DALL-E</strong> — Text to image generation by OpenAI</li>
+<li><strong>Midjourney</strong> — Highly artistic image generation</li></ul>
+<h4>Productivity</h4><ul>
+<li><strong>Notion AI</strong> — Writing and summarisation inside Notion</li>
+<li><strong>Otter.ai</strong> — AI meeting transcription and notes</li></ul>`
+    },
+    {
+      title: 'ChatGPT & Large Language Models',
+      videoId: 'iR2O2GPbB0E',
+      body: `<div class="lesson-content-tag">Lesson 15 · LLMs</div><h2>ChatGPT & Large Language Models</h2>
+<p>Large Language Models (LLMs) are the technology behind ChatGPT, Claude, Gemini, and other modern AI assistants. They are trained on enormous amounts of text and learn to predict what word comes next.</p>
+<h4>How LLMs Work</h4><ul>
+<li>Trained on hundreds of billions of words from the internet, books, and other sources</li>
+<li>Use transformer architecture with billions of parameters</li>
+<li>Generate responses word by word</li>
+<li>Fine-tuned with human feedback to be helpful and honest</li></ul>
+<div class="highlight-box"><strong>💡 Key Limitation</strong><p>LLMs can confidently state incorrect information — this is called "hallucination." Always verify important facts from AI responses with reliable sources.</p></div>`
+    },
+    {
+      title: 'How to Prompt AI Effectively',
+      videoId: 'jC4v5AS4RIM',
+      body: `<div class="lesson-content-tag">Lesson 16 · Practical Skills</div><h2>How to Prompt AI Effectively</h2>
+<p>The quality of your output from an AI tool depends heavily on the quality of your input — your prompt.</p>
+<h4>Principles of Good Prompting</h4><ul>
+<li><strong>Be specific</strong> — "Write a 200-word summary of climate change for a 10-year-old" beats "explain climate change"</li>
+<li><strong>Give context</strong> — Tell the AI who you are and what you need it for</li>
+<li><strong>Specify format</strong> — Ask for bullet points, tables, or essays as needed</li>
+<li><strong>Assign a role</strong> — "Act as a professional editor and improve this paragraph"</li></ul>
+<h4>Example Upgrade</h4><ul>
+<li>❌ Weak: "Help me with my essay"</li>
+<li>✅ Strong: "I am a Year 12 student writing a 1000-word essay arguing social media has a negative effect on mental health. Review my introduction and suggest improvements."</li></ul>`
+    },
+    {
+      title: 'AI Limitations & Misconceptions',
+      videoId: 'lYXQvHhfKuM',
+      body: `<div class="lesson-content-tag">Lesson 17 · Critical Thinking</div><h2>AI Limitations & Misconceptions</h2>
+<p>AI is powerful but also widely misunderstood. Knowing its limitations is just as important as knowing its capabilities.</p>
+<h4>What AI Cannot Do</h4><ul>
+<li>AI does not truly "understand" — it recognises patterns without comprehension</li>
+<li>AI has no consciousness, feelings, or awareness</li>
+<li>AI can be confidently wrong — hallucinations are a real problem</li>
+<li>AI systems are only as good as their training data</li></ul>
+<h4>Common Misconceptions</h4><ul>
+<li>"AI will become conscious" — No current AI is anywhere near this</li>
+<li>"AI is always objective" — AI systems inherit biases in their training data</li>
+<li>"AI will replace all jobs immediately" — The reality is gradual transformation</li></ul>`
+    },
+    {
+      title: 'The Future of AI',
+      videoId: 'RzkD_rTEBYs',
+      body: `<div class="lesson-content-tag">Lesson 18 · Looking Ahead</div><h2>The Future of AI</h2>
+<p>AI development is accelerating faster than almost any technology in history. Here is what researchers and policymakers are focused on for the coming years.</p>
+<h4>Near-Term Developments (2024–2030)</h4><ul>
+<li>AI agents that can browse the web and complete multi-step tasks autonomously</li>
+<li>Multimodal AI handling text, images, audio, and video seamlessly</li>
+<li>AI-accelerated scientific discovery in medicine and climate research</li></ul>
+<h4>Long-Term Questions</h4><ul>
+<li>When (or whether) Artificial General Intelligence will be achieved</li>
+<li>How societies will adapt to AI-driven economic transformation</li>
+<li>How governments will regulate powerful AI systems</li></ul>
+<div class="highlight-box"><strong>💡 Your Role</strong><p>Understanding AI is the first step to participating meaningfully in the decisions that will shape how this technology develops. AI literacy is a civic responsibility.</p></div>`
+    }
+  ],
+
+  'ai-ethics': [
+    {
+      title: 'Introduction to AI Ethics',
+      videoId: 'aGwYtUzMQUk',
+      body: `<div class="lesson-content-tag">Lesson 1 · Foundation</div><h2>Introduction to AI Ethics</h2>
+<p>AI Ethics is the field of study concerned with the moral questions raised by artificial intelligence systems — how they are designed, deployed, and used in society.</p>
+<p>As AI becomes more powerful and embedded in critical decisions — hiring, lending, medical diagnosis, criminal justice — the ethical stakes become enormous.</p>
+<h4>Core Questions in AI Ethics</h4><ul>
+<li>Who benefits from AI systems, and who bears the risks?</li>
+<li>How do we ensure AI systems are fair and do not discriminate?</li>
+<li>Who is responsible when an AI system causes harm?</li>
+<li>How much should we trust automated decisions?</li></ul>
+<div class="highlight-box"><strong>💡 Why This Matters</strong><p>AI systems are not neutral tools. They encode the values and priorities of their creators — and those values have real consequences for real people.</p></div>`
+    },
+    {
+      title: 'Why Ethics in Technology Matters',
+      videoId: 'UG_X_7g63rY',
+      body: `<div class="lesson-content-tag">Lesson 2 · Foundation</div><h2>Why Ethics in Technology Matters</h2>
+<p>Technology has never been ethically neutral. Every design decision — what to optimise for, whose data to use, which features to build — reflects values and has consequences.</p>
+<h4>Historical Examples of Tech Ethics Failures</h4><ul>
+<li>Social media platforms optimised for engagement, which amplified outrage and misinformation</li>
+<li>Early credit scoring systems that disadvantaged minority applicants</li>
+<li>Surveillance technologies sold to authoritarian governments</li></ul>
+<p>AI amplifies these challenges because AI systems can make decisions at scale — affecting millions of people simultaneously.</p>`
+    },
+    {
+      title: 'Algorithmic Bias',
+      videoId: 'gV0_raKR2UQ',
+      body: `<div class="lesson-content-tag">Lesson 3 · Bias & Fairness</div><h2>Algorithmic Bias</h2>
+<p>Algorithmic bias occurs when an AI system produces systematically unfair outcomes for certain groups of people — often based on race, gender, age, or socioeconomic status.</p>
+<h4>Why Bias Enters AI Systems</h4><ul>
+<li><strong>Biased Training Data</strong> — If historical data reflects past discrimination, the AI learns to replicate it</li>
+<li><strong>Proxy Variables</strong> — AI may use variables like postcode that correlate with race</li>
+<li><strong>Underrepresentation</strong> — If certain groups are underrepresented in training data, the AI performs worse for them</li></ul>
+<div class="highlight-box"><strong>💡 Key Insight</strong><p>An AI system can be mathematically accurate on average while still being deeply unfair to specific groups. Accuracy and fairness are not the same thing.</p></div>`
+    },
+    {
+      title: 'Privacy and Surveillance',
+      videoId: 'VHqI1jJfMpA',
+      body: `<div class="lesson-content-tag">Lesson 4 · Privacy</div><h2>Privacy and Surveillance</h2>
+<p>AI has dramatically expanded the scale and capability of surveillance — both by governments and private companies. Understanding the privacy implications is essential for every citizen.</p>
+<h4>Types of AI Surveillance</h4><ul>
+<li>Facial recognition in public spaces</li>
+<li>Behavioural tracking through apps and devices</li>
+<li>Social media monitoring by employers and governments</li>
+<li>Predictive policing systems</li></ul>
+<div class="highlight-box"><strong>💡 Key Principle</strong><p>Privacy is not just about hiding things. It is about having the freedom to think, explore, and make mistakes without being watched and judged.</p></div>`
+    },
+    {
+      title: 'AI and Misinformation',
+      videoId: 'mQ8y_7A5U-8',
+      body: `<div class="lesson-content-tag">Lesson 5 · Misinformation</div><h2>AI and Misinformation</h2>
+<p>AI tools can now generate convincing fake text, images, audio, and video — raising serious concerns about misinformation and the erosion of trust in digital media.</p>
+<h4>Key Threats</h4><ul>
+<li><strong>Deepfakes</strong> — AI-generated fake videos of real people saying or doing things they never did</li>
+<li><strong>Synthetic text</strong> — AI-written news articles, social media posts, and fake reviews at scale</li>
+<li><strong>Voice cloning</strong> — AI that mimics a person's voice from short audio samples</li></ul>
+<h4>How to Protect Yourself</h4><ul>
+<li>Verify information across multiple trusted sources</li>
+<li>Be sceptical of emotionally charged or surprising content</li>
+<li>Use fact-checking tools and media literacy skills</li></ul>`
+    },
+    {
+      title: 'AI Accountability and Transparency',
+      videoId: 'o9-ObTkhgSQ',
+      body: `<div class="lesson-content-tag">Lesson 6 · Governance</div><h2>AI Accountability and Transparency</h2>
+<p>When AI systems make decisions that affect people's lives — who is responsible when things go wrong? This is one of the most pressing questions in AI governance today.</p>
+<h4>The Accountability Gap</h4><ul>
+<li>AI decisions can be difficult to explain (the "black box" problem)</li>
+<li>Multiple parties are involved (developers, deployers, users) so responsibility gets diffused</li>
+<li>Traditional legal frameworks were not designed for autonomous systems</li></ul>
+<h4>Principles of Responsible AI</h4><ul>
+<li>Explainability — AI decisions should be understandable</li>
+<li>Auditability — AI systems should be testable for bias and errors</li>
+<li>Redress — People harmed by AI decisions should have a way to appeal</li></ul>`
+    },
+    {
+      title: 'AI and Employment',
+      videoId: 'xU_MFS_AClu',
+      body: `<div class="lesson-content-tag">Lesson 7 · Society</div><h2>AI and Employment</h2>
+<p>AI is changing the nature of work. Understanding these shifts — and how to navigate them — is an important life skill for every worker today.</p>
+<h4>What AI Is Automating</h4><ul>
+<li>Routine cognitive tasks: data entry, form processing, basic customer service</li>
+<li>Routine physical tasks: manufacturing assembly, warehouse picking</li>
+<li>Some professional tasks: legal document review, financial reporting, medical imaging analysis</li></ul>
+<h4>What AI Cannot (Yet) Replace</h4><ul>
+<li>Complex human judgment in novel situations</li>
+<li>Empathy, emotional intelligence, and human connection</li>
+<li>Creative thinking and original problem-solving</li>
+<li>Skilled physical tasks requiring adaptability</li></ul>`
+    },
+    {
+      title: 'Environmental Impact of AI',
+      videoId: 'KWR0sNFYVNk',
+      body: `<div class="lesson-content-tag">Lesson 8 · Environment</div><h2>Environmental Impact of AI</h2>
+<p>Training large AI models consumes enormous amounts of energy and water. The environmental cost of AI is an important ethical consideration that is often overlooked.</p>
+<h4>Key Facts</h4><ul>
+<li>Training GPT-3 is estimated to have emitted as much CO₂ as five cars over their entire lifetimes</li>
+<li>AI data centres consume billions of litres of water for cooling each year</li>
+<li>AI chip production requires rare earth minerals with environmentally damaging extraction</li></ul>
+<div class="highlight-box"><strong>💡 The Other Side</strong><p>AI is also being used to fight climate change — optimising energy grids, improving climate models, and accelerating research into clean energy. The net environmental impact is complex.</p></div>`
+    },
+    {
+      title: 'AI in Criminal Justice',
+      videoId: 'p-82YeUPQh0',
+      body: `<div class="lesson-content-tag">Lesson 9 · Case Studies</div><h2>AI in Criminal Justice</h2>
+<p>AI tools are increasingly being used in criminal justice — from predictive policing to risk assessment for bail and sentencing. These applications raise profound ethical questions about fairness and civil liberties.</p>
+<h4>Current Applications</h4><ul>
+<li>Predictive policing: AI predicts where crimes are likely to occur</li>
+<li>Risk assessment tools: AI scores used to inform bail and parole decisions</li>
+<li>Facial recognition: Used by police to identify suspects</li></ul>
+<h4>Key Concerns</h4><ul>
+<li>These systems have been shown to be biased against racial minorities</li>
+<li>Lack of transparency means defendants cannot challenge AI-driven decisions</li>
+<li>The risk of a "feedback loop" where biased predictions lead to biased policing that confirms the predictions</li></ul>`
+    },
+    {
+      title: 'AI Safety and Existential Risk',
+      videoId: 'pYXy-A4siMw',
+      body: `<div class="lesson-content-tag">Lesson 10 · Safety</div><h2>AI Safety and Existential Risk</h2>
+<p>Some of the world's leading AI researchers worry that sufficiently advanced AI systems could pose existential risks to humanity. Understanding these concerns — even if they seem distant — is important context for AI ethics.</p>
+<h4>The Alignment Problem</h4><p>How do we ensure that a highly capable AI system does what humans actually want, rather than what it is literally programmed to optimise for? This is harder than it sounds.</p>
+<h4>Key Safety Concerns</h4><ul>
+<li>Misaligned objectives: AI pursuing goals in ways harmful to humans</li>
+<li>Weaponisation: AI being used to develop autonomous weapons</li>
+<li>Concentration of power: AI enabling unprecedented control by a small group</li></ul>`
+    },
+    {
+      title: 'Global AI Regulation',
+      videoId: 'fDVmAtIZ0_w',
+      body: `<div class="lesson-content-tag">Lesson 11 · Policy</div><h2>Global AI Regulation</h2>
+<p>Governments around the world are grappling with how to regulate AI. Different regions are taking very different approaches.</p>
+<h4>Key Regulatory Approaches</h4><ul>
+<li><strong>European Union</strong> — The EU AI Act categorises AI systems by risk level and imposes strict requirements on high-risk applications</li>
+<li><strong>United States</strong> — A more sector-specific approach with executive orders and voluntary commitments from AI companies</li>
+<li><strong>China</strong> — Strict regulations on AI content generation and recommendation algorithms</li>
+<li><strong>United Kingdom</strong> — A pro-innovation approach relying on existing regulators adapting to AI</li></ul>
+<div class="highlight-box"><strong>💡 Key Challenge</strong><p>AI is a global technology, but regulation is national. This creates gaps that can be exploited and makes international coordination essential.</p></div>`
+    },
+    {
+      title: 'Ethical AI Design Principles',
+      videoId: 'nzj7Wg4DAbs',
+      body: `<div class="lesson-content-tag">Lesson 12 · Design</div><h2>Ethical AI Design Principles</h2>
+<p>Ethical AI cannot be bolted on after the fact — it needs to be designed in from the start. Here are the key principles that guide responsible AI development.</p>
+<h4>Core Principles</h4><ul>
+<li><strong>Fairness</strong> — AI systems should not discriminate against individuals or groups</li>
+<li><strong>Transparency</strong> — How AI systems work should be explainable and auditable</li>
+<li><strong>Privacy</strong> — AI systems should minimise data collection and protect personal information</li>
+<li><strong>Human oversight</strong> — Humans should remain in control of consequential AI decisions</li>
+<li><strong>Beneficence</strong> — AI should be designed to benefit people and society</li></ul>`
+    },
+    {
+      title: 'AI and Democracy',
+      videoId: 'OhCzX0iLnOc',
+      body: `<div class="lesson-content-tag">Lesson 13 · Democracy</div><h2>AI and Democracy</h2>
+<p>AI poses both risks and opportunities for democratic societies. Understanding these dynamics is important for every citizen.</p>
+<h4>Risks to Democracy</h4><ul>
+<li>Micro-targeted political advertising that can be used to manipulate voters</li>
+<li>AI-generated disinformation campaigns at unprecedented scale</li>
+<li>Filter bubbles that reinforce existing beliefs and deepen polarisation</li>
+<li>Concentration of AI capabilities in a small number of powerful companies</li></ul>
+<h4>Opportunities for Democracy</h4><ul>
+<li>AI tools that help citizens access and understand government information</li>
+<li>Improved detection of disinformation and inauthentic behaviour</li>
+<li>AI-assisted analysis of public consultations and policy feedback</li></ul>`
+    },
+    {
+      title: 'Data Rights and Ownership',
+      videoId: 'y1GCNlHFYTY',
+      body: `<div class="lesson-content-tag">Lesson 14 · Data Rights</div><h2>Data Rights and Ownership</h2>
+<p>Every time you use an app, browse a website, or make a purchase, you generate data. Understanding who owns that data and what rights you have over it is essential in the AI age.</p>
+<h4>Key Data Rights</h4><ul>
+<li><strong>Right to access</strong> — You can request a copy of data companies hold about you</li>
+<li><strong>Right to erasure</strong> — You can ask companies to delete your data ("right to be forgotten")</li>
+<li><strong>Right to object</strong> — You can object to your data being used for certain purposes</li>
+<li><strong>Right to portability</strong> — You can request your data in a transferable format</li></ul>
+<div class="highlight-box"><strong>💡 Key Insight</strong><p>Your data is valuable — it is used to train AI systems and target advertising. You have more rights over it than most people realise.</p></div>`
+    },
+    {
+      title: 'AI and Healthcare Ethics',
+      videoId: 'vCadcBR95oU',
+      body: `<div class="lesson-content-tag">Lesson 15 · Sector Ethics</div><h2>AI and Healthcare Ethics</h2>
+<p>Healthcare is one of the highest-stakes areas for AI ethics. When AI is used in medical decisions, the consequences of errors can be life or death.</p>
+<h4>Key Ethical Issues</h4><ul>
+<li><strong>Diagnostic bias</strong> — AI trained primarily on data from one demographic may perform poorly on others</li>
+<li><strong>Informed consent</strong> — Do patients have the right to know when AI is involved in their diagnosis?</li>
+<li><strong>Clinical responsibility</strong> — When AI misdiagnoses, who is legally responsible — the doctor or the AI developer?</li>
+<li><strong>Data privacy</strong> — Medical data is highly sensitive and must be protected with the highest standards</li></ul>`
+    },
+    {
+      title: 'AI Weapons and Autonomous Systems',
+      videoId: 'zHmKMKfTIyQ',
+      body: `<div class="lesson-content-tag">Lesson 16 · Security</div><h2>AI Weapons and Autonomous Systems</h2>
+<p>AI is rapidly changing the nature of warfare. Autonomous weapons — sometimes called "killer robots" — can select and engage targets without human decision-making. This raises profound ethical questions.</p>
+<h4>Key Concerns</h4><ul>
+<li>Autonomous weapons can act faster than any human oversight is possible</li>
+<li>Who is morally responsible when an autonomous weapon makes a lethal mistake?</li>
+<li>Risk of an autonomous weapons arms race between major powers</li>
+<li>Lower barriers to warfare if conflict no longer requires risking human soldiers</li></ul>
+<div class="highlight-box"><strong>💡 Current Status</strong><p>Many AI researchers and human rights organisations are calling for a ban on fully autonomous weapons. The debate is ongoing at the UN level.</p></div>`
+    },
+    {
+      title: 'The Future of AI Ethics',
+      videoId: 'MwbIGaDgMdg',
+      body: `<div class="lesson-content-tag">Lesson 17 · Looking Ahead</div><h2>The Future of AI Ethics</h2>
+<p>AI ethics is not a solved problem — it is an ongoing project that will evolve as AI capabilities develop. Here is what the next decade may bring.</p>
+<h4>Emerging Challenges</h4><ul>
+<li>As AI becomes more capable, the stakes of misalignment grow higher</li>
+<li>AI systems that can reason and act autonomously create new accountability gaps</li>
+<li>The pace of AI development may outstrip society's ability to adapt</li></ul>
+<h4>Reasons for Optimism</h4><ul>
+<li>Growing awareness of AI ethics issues among developers and policymakers</li>
+<li>Emerging technical tools for making AI more interpretable and fair</li>
+<li>International cooperation on AI governance is increasing</li>
+<li>A new generation of AI researchers who take ethics seriously from the start</li></ul>`
+    },
+    {
+      title: 'Your Role as an Ethical AI User',
+      videoId: '5d8RCaGnQzw',
+      body: `<div class="lesson-content-tag">Lesson 18 · Conclusion</div><h2>Your Role as an Ethical AI User</h2>
+<p>You do not have to be an AI researcher or policymaker to contribute to ethical AI. Every person who uses AI tools makes choices that collectively shape how AI develops.</p>
+<h4>Practical Steps You Can Take</h4><ul>
+<li>Think critically about AI-generated content before sharing it</li>
+<li>Report bias or harmful outputs when you encounter them</li>
+<li>Support companies and products that prioritise ethical AI practices</li>
+<li>Advocate for AI literacy in your school, workplace, and community</li>
+<li>Stay informed about AI regulation and participate in public consultations</li></ul>
+<div class="highlight-box"><strong>💡 Remember</strong><p>AI is made by people, used by people, and its impact falls on people. The decisions about how AI is designed and governed are fundamentally human decisions — and they require broad public participation.</p></div>`
+    }
+  ],
+
+  'ai-learning': [
+    {
+      title: 'AI as Your Study Partner',
+      videoId: 'TCT9DUiNDGY',
+      body: `<div class="lesson-content-tag">Lesson 1 · Welcome</div><h2>AI as Your Study Partner</h2>
+<p>Welcome to AI for Smarter Learning! This course will teach you how to use AI tools effectively as part of your study routine — making you a more efficient, confident, and capable learner.</p>
+<h4>What You Will Learn</h4><ul>
+<li>How to use AI to explain difficult concepts in plain language</li>
+<li>How to create personalised study guides and flashcards</li>
+<li>How to use AI for research while avoiding its limitations</li>
+<li>How to stay on the right side of academic integrity</li></ul>
+<div class="highlight-box"><strong>💡 The Right Mindset</strong><p>Think of AI as a very knowledgeable study partner who is always available, infinitely patient, and never judges you for asking basic questions.</p></div>`
+    },
+    {
+      title: 'Understanding How You Learn Best',
+      videoId: 'C4WSBLL2OuA',
+      body: `<div class="lesson-content-tag">Lesson 2 · Learning Science</div><h2>Understanding How You Learn Best</h2>
+<p>Before using AI to improve your learning, it helps to understand how memory and learning actually work.</p>
+<h4>Evidence-Based Learning Techniques</h4><ul>
+<li><strong>Spaced Repetition</strong> — Reviewing material at increasing intervals is far more effective than cramming</li>
+<li><strong>Active Recall</strong> — Testing yourself on material is much better than re-reading it</li>
+<li><strong>The Feynman Technique</strong> — If you can explain something simply, you truly understand it</li>
+<li><strong>Interleaving</strong> — Mixing different topics in a study session beats studying one topic for hours</li></ul>`
+    },
+    {
+      title: 'Using ChatGPT for Difficult Concepts',
+      videoId: 'W7s9Q8-E3dg',
+      body: `<div class="lesson-content-tag">Lesson 3 · Practical Skills</div><h2>Using ChatGPT for Difficult Concepts</h2>
+<p>One of the most powerful uses of AI for students is getting instant, personalised explanations of difficult concepts.</p>
+<h4>Effective Prompts for Understanding</h4><ul>
+<li>"Explain [concept] as if I am 15 years old with no background in this subject"</li>
+<li>"I am struggling to understand [concept]. Can you explain it using a real-life analogy?"</li>
+<li>"Walk me through [concept] step by step, checking I understand before moving on"</li>
+<li>"What are the most common misconceptions about [concept] and why are they wrong?"</li></ul>
+<div class="highlight-box"><strong>⚠️ Important Warning</strong><p>Always verify AI explanations against your textbook or teacher. AI can make mistakes, especially on technical or niche topics.</p></div>`
+    },
+    {
+      title: 'Creating Study Notes with AI',
+      videoId: 'gS57bPmYLLo',
+      body: `<div class="lesson-content-tag">Lesson 4 · Study Skills</div><h2>Creating Study Notes with AI</h2>
+<p>AI can dramatically speed up the process of creating high-quality study notes — but the key is using it as a tool to enhance your understanding, not to replace the process of thinking.</p>
+<h4>AI Note-Taking Strategies</h4><ul>
+<li>Ask AI to summarise a chapter in bullet points, then expand on any points you do not understand</li>
+<li>Use AI to create a "key vocabulary" glossary for a topic</li>
+<li>Ask AI to turn dense academic text into plain English</li>
+<li>Use AI to generate practice exam questions from your notes</li></ul>`
+    },
+    {
+      title: 'AI Flashcards and Active Recall',
+      videoId: 'ukLnPbIffxE',
+      body: `<div class="lesson-content-tag">Lesson 5 · Memory Techniques</div><h2>AI Flashcards and Active Recall</h2>
+<p>Active recall — testing yourself on material — is the single most effective study technique according to learning science. AI can help you generate high-quality practice questions in seconds.</p>
+<h4>How to Use AI for Active Recall</h4><ul>
+<li>Ask ChatGPT: "Generate 20 flashcard questions and answers for [topic]"</li>
+<li>Ask: "Quiz me on [subject] — ask me questions one at a time and give feedback on my answers"</li>
+<li>Export AI-generated flashcards to Anki (a spaced repetition app) for long-term memory</li></ul>
+<div class="highlight-box"><strong>💡 Pro Tip</strong><p>Do not just read the flashcards — actually try to recall the answer before flipping. The effort of retrieval, even when you get it wrong, is what strengthens memory.</p></div>`
+    },
+    {
+      title: 'AI for Essay Planning and Writing',
+      videoId: '5hUKbhuvXTY',
+      body: `<div class="lesson-content-tag">Lesson 6 · Writing Skills</div><h2>AI for Essay Planning and Writing</h2>
+<p>AI can be a powerful tool for improving your essay writing — but there is a right way and a wrong way to use it.</p>
+<h4>The Right Way: Using AI to Think Better</h4><ul>
+<li>Use AI to brainstorm arguments and counterarguments before you write</li>
+<li>Ask AI to critique your thesis statement and suggest improvements</li>
+<li>Use AI to find gaps in your reasoning</li>
+<li>Ask AI to suggest better vocabulary and phrasing for specific sentences</li></ul>
+<h4>The Wrong Way: Academic Dishonesty</h4><ul>
+<li>Submitting AI-generated text as your own work violates academic integrity policies</li>
+<li>Beyond the ethical issue, you miss the opportunity to actually develop your thinking skills</li>
+<li>AI detection tools are improving rapidly</li></ul>`
+    },
+    {
+      title: 'Research with AI: Strengths and Limits',
+      videoId: '5C_HPTJg5ek',
+      body: `<div class="lesson-content-tag">Lesson 7 · Research Skills</div><h2>Research with AI: Strengths and Limits</h2>
+<p>AI tools can significantly speed up the research process — but they also have serious limitations that students must understand to use them safely.</p>
+<h4>What AI Is Good At for Research</h4><ul>
+<li>Giving a quick overview of an unfamiliar topic</li>
+<li>Suggesting search terms and research directions</li>
+<li>Summarising long documents</li>
+<li>Explaining complex concepts in accessible language</li></ul>
+<h4>Critical Limitations</h4><ul>
+<li>AI can hallucinate — it may cite papers that do not exist</li>
+<li>AI knowledge has a training cutoff date and may be outdated</li>
+<li>AI cannot access most academic databases or paywalled journals</li></ul>
+<div class="highlight-box"><strong>⚠️ Always Verify</strong><p>Never cite a source that you found through AI without first checking it actually exists and says what the AI claimed.</p></div>`
+    },
+    {
+      title: 'AI for Maths and Science',
+      videoId: 'xEucBLg4_M4',
+      body: `<div class="lesson-content-tag">Lesson 8 · Subject Areas</div><h2>AI for Maths and Science</h2>
+<p>AI tools can be particularly useful for STEM subjects, where step-by-step worked examples are invaluable for learning.</p>
+<h4>Using AI for Maths</h4><ul>
+<li>Ask AI to walk through a worked example of a problem type, explaining each step</li>
+<li>Use Wolfram Alpha or ChatGPT Advanced Data Analysis for complex calculations</li>
+<li>Ask AI to generate practice problems at your difficulty level</li>
+<li>Ask AI to explain why a formula works, not just how to apply it</li></ul>
+<h4>Using AI for Science</h4><ul>
+<li>Ask AI to explain experiments and their significance</li>
+<li>Use AI to understand journal articles by asking it to break them down</li>
+<li>Ask AI to help you understand data, graphs, and statistical concepts</li></ul>`
+    },
+    {
+      title: 'AI Tools for Language Learning',
+      videoId: 'kHy3Rk9KuPw',
+      body: `<div class="lesson-content-tag">Lesson 9 · Languages</div><h2>AI Tools for Language Learning</h2>
+<p>Language learning is one of the areas where AI tools have had the most transformative impact. You now have access to a patient, always-available conversation partner in any language.</p>
+<h4>AI Language Learning Techniques</h4><ul>
+<li>Practice conversation by chatting with ChatGPT in your target language</li>
+<li>Ask AI to correct your grammar and explain the rules</li>
+<li>Use AI to translate and explain idioms and cultural references</li>
+<li>Ask AI to roleplay scenarios (ordering food, job interviews) in your target language</li></ul>
+<div class="highlight-box"><strong>💡 Best Practice</strong><p>When AI corrects your writing, ask it to explain why your version was wrong. Understanding the rule is more valuable than just knowing the correction.</p></div>`
+    },
+    {
+      title: 'Avoiding Procrastination with AI',
+      videoId: '5C_HPTJg5ek',
+      body: `<div class="lesson-content-tag">Lesson 10 · Productivity</div><h2>Avoiding Procrastination with AI</h2>
+<p>Procrastination is one of the biggest barriers to effective studying. AI can help you overcome it by making getting started easier and breaking overwhelming tasks into manageable steps.</p>
+<h4>AI Anti-Procrastination Strategies</h4><ul>
+<li>Ask AI to break a large assignment into small, specific tasks with time estimates</li>
+<li>Use AI to create a study schedule for upcoming exams</li>
+<li>Ask AI: "I need to write a 2000-word essay on [topic] and I have 3 hours. Help me plan this."</li>
+<li>Use AI to get a quick overview of a topic that feels intimidating — familiarity reduces avoidance</li></ul>`
+    },
+    {
+      title: 'AI and Academic Integrity',
+      videoId: 'K8JxGvxRMIE',
+      body: `<div class="lesson-content-tag">Lesson 11 · Ethics</div><h2>AI and Academic Integrity</h2>
+<p>The rise of AI writing tools has created a complex challenge for academic integrity. Understanding where the boundaries lie is essential for every student.</p>
+<h4>Generally Acceptable Uses of AI in Education</h4><ul>
+<li>Using AI to understand difficult concepts</li>
+<li>Using AI to brainstorm ideas (then developing them yourself)</li>
+<li>Using AI tools like Grammarly to improve grammar and style</li>
+<li>Using AI to generate practice questions for self-testing</li></ul>
+<h4>Generally Unacceptable Uses</h4><ul>
+<li>Submitting AI-written text as your own work without permission</li>
+<li>Using AI to complete take-home assessments without disclosure</li>
+<li>Falsely claiming that AI-generated ideas or arguments are your own</li></ul>
+<div class="highlight-box"><strong>💡 Key Principle</strong><p>When in doubt, ask your teacher or professor. Policies vary widely between institutions and are evolving rapidly.</p></div>`
+    },
+    {
+      title: 'Staying Focused in the Age of AI',
+      videoId: 'Hu4Yvq-g7_Y',
+      body: `<div class="lesson-content-tag">Lesson 12 · Wellbeing</div><h2>Staying Focused in the Age of AI</h2>
+<p>Ironically, the same technology that can help you learn more effectively can also be a major source of distraction. Staying focused requires intentional strategies.</p>
+<h4>Digital Focus Strategies</h4><ul>
+<li>Use website blockers during study sessions (Cold Turkey, Freedom, or built-in iOS Screen Time)</li>
+<li>Keep your phone in another room — even its presence reduces cognitive capacity</li>
+<li>Use the Pomodoro technique: 25 minutes of focused work, 5 minutes break</li>
+<li>Set specific, limited times for checking social media and messages</li></ul>`
+    },
+    {
+      title: 'Preparing for AI-Augmented Careers',
+      videoId: 'gNT5R4bsODg',
+      body: `<div class="lesson-content-tag">Lesson 13 · Future Skills</div><h2>Preparing for AI-Augmented Careers</h2>
+<p>The students who thrive in an AI-augmented world will not be those who avoided AI — they will be those who learned to work with it most effectively.</p>
+<h4>Skills That AI Cannot Replace</h4><ul>
+<li>Critical thinking and the ability to evaluate information quality</li>
+<li>Creative problem-solving in novel situations</li>
+<li>Human communication, empathy, and collaboration</li>
+<li>Ethical judgment and values-based decision-making</li></ul>
+<h4>Skills You Should Develop</h4><ul>
+<li>AI literacy — understanding what AI can and cannot do</li>
+<li>Prompt engineering — knowing how to get the best out of AI tools</li>
+<li>Data literacy — understanding how to interpret and evaluate data</li>
+<li>Digital communication — expressing ideas clearly in written and visual formats</li></ul>`
+    },
+    {
+      title: 'Building a Personal Learning System',
+      videoId: 'K2T7lJoEMeI',
+      body: `<div class="lesson-content-tag">Lesson 14 · Systems</div><h2>Building a Personal Learning System</h2>
+<p>The most effective learners do not just study harder — they study smarter by building a personalised system that works for how their brain learns best.</p>
+<h4>Components of a Great Learning System</h4><ul>
+<li><strong>Capture</strong> — A consistent way to take and store notes (Notion, Obsidian, or even paper)</li>
+<li><strong>Review</strong> — A spaced repetition system for long-term retention (Anki)</li>
+<li><strong>Output</strong> — Regular practice of applying knowledge (essays, problems, projects)</li>
+<li><strong>Reflection</strong> — Weekly review of what you learned, what confused you, what to revisit</li></ul>
+<div class="highlight-box"><strong>💡 Where AI Fits</strong><p>AI is best used at the Capture and Review stages — helping you understand and test yourself on material. The Output stage should be primarily your own thinking.</p></div>`
+    },
+    {
+      title: 'AI-Assisted Exam Preparation',
+      videoId: 'p3JMYjREkBM',
+      body: `<div class="lesson-content-tag">Lesson 15 · Exams</div><h2>AI-Assisted Exam Preparation</h2>
+<p>AI tools can make exam preparation significantly more efficient — helping you focus your study time on the areas that need it most.</p>
+<h4>AI Exam Prep Strategies</h4><ul>
+<li>Ask AI to generate a list of the most likely exam topics based on your syllabus</li>
+<li>Use AI to create mock exam papers and then mark them with explanations</li>
+<li>Ask AI to identify the gaps in your knowledge from a practice essay or answer</li>
+<li>Ask AI to explain examiner mark schemes and what top answers look like</li></ul>`
+    },
+    {
+      title: 'Wellbeing and Digital Balance',
+      videoId: 'OirAbxDxwAo',
+      body: `<div class="lesson-content-tag">Lesson 16 · Wellbeing</div><h2>Wellbeing and Digital Balance</h2>
+<p>Learning effectively requires taking care of your mental and physical health. AI tools can support your wellbeing when used intentionally, or undermine it when used compulsively.</p>
+<h4>Signs Your Digital Habits Need Attention</h4><ul>
+<li>Feeling anxious when you cannot access your phone or AI tools</li>
+<li>Checking AI or social media before starting any task</li>
+<li>Spending more time asking AI to do things than doing them yourself</li>
+<li>Feeling passive or bored when not engaging with screens</li></ul>
+<h4>Healthy Digital Habits</h4><ul>
+<li>Maintain regular offline activities — exercise, socialising, hobbies</li>
+<li>Set clear boundaries between study time and rest time</li>
+<li>Protect sleep — no screens for 30 minutes before bed</li></ul>`
+    },
+    {
+      title: 'Your AI Learning Action Plan',
+      videoId: 'YCKUi2b91-4',
+      body: `<div class="lesson-content-tag">Lesson 17 · Action Plan</div><h2>Your AI Learning Action Plan</h2>
+<p>You have now completed AI for Smarter Learning. It is time to take what you have learned and turn it into action.</p>
+<h4>Your 7-Day Challenge</h4><ul>
+<li><strong>Day 1</strong> — Use AI to explain one concept you find difficult in your current studies</li>
+<li><strong>Day 2</strong> — Generate 20 flashcards for a topic you need to revise</li>
+<li><strong>Day 3</strong> — Ask AI to create a mock exam question and attempt to answer it</li>
+<li><strong>Day 4</strong> — Use AI to review and improve a piece of your own writing</li>
+<li><strong>Day 5</strong> — Ask AI to identify the gaps in your knowledge on a topic</li>
+<li><strong>Day 6</strong> — Set up Anki with your flashcards and begin a spaced repetition routine</li>
+<li><strong>Day 7</strong> — Reflect on how AI has changed your approach to studying</li></ul>
+<div class="highlight-box"><strong>💡 Remember</strong><p>AI is a tool. The goal is always understanding — and that understanding lives in your mind, not the AI's output.</p></div>`
+    }
+  ],
+
+  'ai-families': [
+    {
+      title: 'Why AI Literacy Matters for Families',
+      videoId: 'kWmX3pd1f10',
+      body: `<div class="lesson-content-tag">Lesson 1 · Welcome</div><h2>Why AI Literacy Matters for Families</h2>
+<p>Welcome to AI for Parents and Families! This course is designed specifically for parents and carers who want to understand the AI landscape their children are growing up in.</p>
+<p>Artificial Intelligence is already part of your child's daily life — the YouTube algorithm, homework apps, facial recognition on their phone — these are all AI systems with real effects on your child's development.</p>
+<h4>What You Will Learn</h4><ul>
+<li>What AI tools your children are actually using</li>
+<li>How to have open, informed conversations about AI at home</li>
+<li>How to protect your child's privacy and safety online</li>
+<li>How to set healthy boundaries around AI use</li></ul>
+<div class="highlight-box"><strong>💡 You Do Not Need to Be Technical</strong><p>This course uses everyday language throughout. If you can use a smartphone, you can understand this course.</p></div>`
+    },
+    {
+      title: 'What AI Tools Are Your Kids Using?',
+      videoId: 'kWmX3pd1f10',
+      body: `<div class="lesson-content-tag">Lesson 2 · Awareness</div><h2>What AI Tools Are Your Kids Using?</h2>
+<p>Most children and teenagers are already using multiple AI-powered tools every day — often without either parent or child realising it.</p>
+<h4>Social Media & Entertainment</h4><ul>
+<li><strong>TikTok</strong> — Its recommendation algorithm learns your child's interests in minutes</li>
+<li><strong>YouTube</strong> — The autoplay algorithm is designed to keep viewers watching as long as possible</li></ul>
+<h4>Education Tools</h4><ul>
+<li><strong>ChatGPT</strong> — Many students use this for homework help</li>
+<li><strong>Grammarly</strong> — AI writing assistant used widely in schools</li>
+<li><strong>Duolingo</strong> — AI-powered language learning</li>
+<li><strong>Khan Academy</strong> — Includes AI tutor Khanmigo</li></ul>`
+    },
+    {
+      title: 'Screen Time & AI: Finding Balance',
+      videoId: 'iajOB7VBVMU',
+      body: `<div class="lesson-content-tag">Lesson 3 · Wellbeing</div><h2>Screen Time & AI: Finding Balance</h2>
+<p>AI-powered platforms are designed to maximise engagement — which often means maximising screen time. Understanding this dynamic is the first step to addressing it.</p>
+<h4>How AI Platforms Capture Attention</h4><ul>
+<li>Recommendation algorithms are optimised to predict and serve content that keeps you scrolling</li>
+<li>Infinite scroll removes natural stopping points</li>
+<li>Variable reward mechanisms are deliberately habit-forming</li></ul>
+<h4>Practical Strategies for Families</h4><ul>
+<li>Set device-free times and zones (meals, bedrooms, first hour of morning)</li>
+<li>Use screen time monitoring tools built into iOS and Android</li>
+<li>Have honest conversations about how these platforms are designed</li></ul>
+<div class="highlight-box"><strong>💡 Key Insight</strong><p>The goal is not to ban technology — it is to make sure your child is using it intentionally rather than being used by it.</p></div>`
+    },
+    {
+      title: 'Online Safety in the AI Age',
+      videoId: 'NflD7_YE-uY',
+      body: `<div class="lesson-content-tag">Lesson 4 · Safety</div><h2>Online Safety in the AI Age</h2>
+<p>AI has created new online safety challenges that parents need to be aware of, on top of existing concerns about cyberbullying and inappropriate content.</p>
+<h4>New AI-Specific Risks</h4><ul>
+<li><strong>AI-generated deepfakes</strong> — Realistic fake images or videos can be used for harassment or scams</li>
+<li><strong>Voice cloning scams</strong> — Criminals can fake a family member's voice to request money</li>
+<li><strong>Personalised phishing</strong> — AI makes scam messages more convincing and personalised</li>
+<li><strong>AI companions</strong> — Apps that simulate friendship or romance, particularly concerning for vulnerable teenagers</li></ul>`
+    },
+    {
+      title: 'Privacy and Data: What You Need to Know',
+      videoId: 'x7HQ_-JQLX0',
+      body: `<div class="lesson-content-tag">Lesson 5 · Privacy</div><h2>Privacy and Data: What You Need to Know</h2>
+<p>Every app your child uses collects data. Understanding what is collected and how it is used empowers you to make informed decisions about what services to allow.</p>
+<h4>What Apps Typically Collect</h4><ul>
+<li>Location data — often even when the app is not in use</li>
+<li>Browsing and usage patterns</li>
+<li>Contacts, photos, and microphone/camera access</li>
+<li>For children: age, school, and increasingly, biometric data</li></ul>
+<h4>Practical Privacy Steps</h4><ul>
+<li>Review app permissions on your child's device regularly</li>
+<li>Turn off location services for apps that do not need it</li>
+<li>Enable privacy-protective settings in social media apps</li>
+<li>Discuss the concept of a "digital footprint" with your child</li></ul>`
+    },
+    {
+      title: 'Talking to Your Kids About AI',
+      videoId: 'lxAKFMRvNqc',
+      body: `<div class="lesson-content-tag">Lesson 6 · Communication</div><h2>Talking to Your Kids About AI</h2>
+<p>One of the most powerful things a parent can do is open up ongoing conversations about AI with their children. Here is how to approach it at different ages.</p>
+<h4>For Younger Children (5–10)</h4><ul>
+<li>Explain that some toys and apps have "computer brains" that learn from what you do</li>
+<li>Discuss why some online friends might not be real people</li>
+<li>Emphasise the importance of talking to a trusted adult about anything that feels wrong online</li></ul>
+<h4>For Teenagers (11–17)</h4><ul>
+<li>Discuss how recommendation algorithms work and why they are designed the way they are</li>
+<li>Talk about AI and schoolwork — where the boundaries are and why they matter</li>
+<li>Discuss deepfakes and misinformation, and how to evaluate online content critically</li></ul>`
+    },
+    {
+      title: 'Supporting AI-Assisted Homework',
+      videoId: 'YCKUi2b91-4',
+      body: `<div class="lesson-content-tag">Lesson 7 · Education</div><h2>Supporting AI-Assisted Homework</h2>
+<p>Your child is probably already using AI for homework. Rather than banning it, the more effective approach is helping them use it responsibly and effectively.</p>
+<h4>Helpful Uses of AI in Homework</h4><ul>
+<li>Getting explanations of concepts they do not understand</li>
+<li>Checking grammar and spelling in their own writing</li>
+<li>Generating practice questions for revision</li>
+<li>Researching topics (with careful verification)</li></ul>
+<h4>Problematic Uses</h4><ul>
+<li>Submitting AI-written work as their own</li>
+<li>Using AI to avoid engaging with material they find difficult</li>
+<li>Trusting AI answers without checking them</li></ul>
+<div class="highlight-box"><strong>💡 Key Message for Your Child</strong><p>AI can help you understand things better — but the understanding needs to be in your head, not just on the page.</p></div>`
+    },
+    {
+      title: 'AI and Child Development',
+      videoId: 'B6oPnJqBPAU',
+      body: `<div class="lesson-content-tag">Lesson 8 · Development</div><h2>AI and Child Development</h2>
+<p>Child development experts are closely watching how early and extensive AI use affects children's cognitive, social, and emotional development.</p>
+<h4>Areas of Concern</h4><ul>
+<li><strong>Attention span</strong> — Fast-moving AI-curated content may reduce tolerance for slow, effortful tasks</li>
+<li><strong>Problem-solving</strong> — Relying on AI for answers may reduce children's ability to struggle productively with difficult problems</li>
+<li><strong>Social skills</strong> — Substituting AI interaction for human interaction may impede development of empathy and social intelligence</li></ul>
+<h4>Protective Factors</h4><ul>
+<li>Maintaining rich offline activities — sports, arts, social interaction</li>
+<li>Encouraging children to attempt tasks before turning to AI</li>
+<li>Discussing and reflecting on AI use as a family</li></ul>`
+    },
+    {
+      title: 'Gaming, AI, and Your Child',
+      videoId: 'WxTe5kBdKo0',
+      body: `<div class="lesson-content-tag">Lesson 9 · Gaming</div><h2>Gaming, AI, and Your Child</h2>
+<p>Modern video games are heavily infused with AI — from the characters your child interacts with to the systems that can make gaming compulsive.</p>
+<h4>How AI is Used in Games</h4><ul>
+<li>Adaptive difficulty — games that adjust challenge level to keep players engaged</li>
+<li>AI NPCs (non-player characters) that feel increasingly real and responsive</li>
+<li>Matchmaking — finding opponents of similar skill to maximise engagement</li>
+<li>Microtransaction systems designed using behavioural AI to maximise spending</li></ul>
+<h4>What to Watch For</h4><ul>
+<li>Requests for in-game purchases, especially in games marketed to children</li>
+<li>Gaming interfering with sleep, schoolwork, or social activities</li>
+<li>Signs of distress when gaming time is limited</li></ul>`
+    },
+    {
+      title: 'Social Media Algorithms Explained',
+      videoId: 'nfczi2cI6Cs',
+      body: `<div class="lesson-content-tag">Lesson 10 · Social Media</div><h2>Social Media Algorithms Explained</h2>
+<p>Understanding how social media algorithms work helps you explain to your children why what they see online is not a neutral or representative view of the world.</p>
+<h4>How the Algorithm Works</h4><ul>
+<li>Every interaction (like, share, comment, time spent watching) teaches the algorithm what you are interested in</li>
+<li>The algorithm optimises for engagement — showing you content that will keep you on the platform</li>
+<li>Content that provokes strong emotional reactions (outrage, fear, excitement) gets amplified</li>
+<li>This creates "filter bubbles" where you mainly see content that confirms your existing views</li></ul>
+<div class="highlight-box"><strong>💡 The Key Conversation</strong><p>Help your child understand that the internet they see is personalised to them by an AI — it is not a window onto reality. What they see is curated to keep them scrolling.</p></div>`
+    },
+    {
+      title: 'AI Companions and Virtual Relationships',
+      videoId: 'GJzlPR_HJEI',
+      body: `<div class="lesson-content-tag">Lesson 11 · Relationships</div><h2>AI Companions and Virtual Relationships</h2>
+<p>A new category of AI apps simulates friendship, romance, and emotional support. These raise important questions for parents about the nature of relationships and emotional development.</p>
+<h4>What Are AI Companions?</h4><ul>
+<li>Apps like Replika create AI characters that converse, remember, and "care" about the user</li>
+<li>Some games include AI characters designed to form emotional bonds with players</li>
+<li>AI chatbots on social platforms can simulate friendship with lonely or isolated users</li></ul>
+<h4>Concerns for Young People</h4><ul>
+<li>Developing emotional dependency on AI that cannot provide genuine reciprocity</li>
+<li>Reduced motivation to develop real human relationships, which require more effort</li>
+<li>Potential for AI companions to be used to manipulate or exploit vulnerable users</li></ul>`
+    },
+    {
+      title: 'Protecting Your Family Online',
+      videoId: 'YKEcp3KKPIk',
+      body: `<div class="lesson-content-tag">Lesson 12 · Protection</div><h2>Protecting Your Family Online</h2>
+<p>A practical guide to the tools and strategies that can help keep your family safer in an AI-powered online world.</p>
+<h4>Essential Protective Tools</h4><ul>
+<li><strong>Parental controls</strong> — Use built-in controls on iOS (Screen Time) and Android (Family Link)</li>
+<li><strong>DNS-level filtering</strong> — Services like Cloudflare for Families block harmful content across your network</li>
+<li><strong>Password managers</strong> — Prevent children using weak or shared passwords</li>
+<li><strong>Two-factor authentication</strong> — Add this to all important family accounts</li></ul>
+<h4>Conversations to Have Regularly</h4><ul>
+<li>Check in about who your child is talking to online</li>
+<li>Establish that they can come to you without fear if something goes wrong online</li>
+<li>Revisit boundaries as your child gets older — trust should grow with responsibility</li></ul>`
+    },
+    {
+      title: 'AI in Your Child\'s School',
+      videoId: 'XbNONZMbsBQ',
+      body: `<div class="lesson-content-tag">Lesson 13 · Education</div><h2>AI in Your Child's School</h2>
+<p>Schools are rapidly integrating AI tools into education, and parents deserve to know what is being used and why.</p>
+<h4>Common Educational AI Tools in Schools</h4><ul>
+<li>Adaptive learning platforms that adjust difficulty based on performance</li>
+<li>AI writing assistants used in English and literacy classes</li>
+<li>AI-powered tutoring systems for maths and science</li>
+<li>Plagiarism and AI detection software used to assess student work</li></ul>
+<h4>Questions to Ask Your Child's School</h4><ul>
+<li>What AI tools are being used, and how has staff been trained on them?</li>
+<li>What is the school's policy on student use of AI in assessments?</li>
+<li>How is student data handled when AI tools are used?</li>
+<li>What is being done to ensure AI tools are equitable for all students?</li></ul>`
+    },
+    {
+      title: 'Digital Wellbeing as a Family',
+      videoId: 'Ey_ojEtHQNg',
+      body: `<div class="lesson-content-tag">Lesson 14 · Wellbeing</div><h2>Digital Wellbeing as a Family</h2>
+<p>Digital wellbeing is not just a child issue — adults struggle with technology overuse too. Approaching it as a family priority, rather than a rule imposed on children, is far more effective.</p>
+<h4>Creating a Family Digital Wellbeing Plan</h4><ul>
+<li>Involve children in setting the rules — they are more likely to follow rules they helped create</li>
+<li>Model the behaviour you want to see — put your own phone away at family meals</li>
+<li>Designate device-free activities that the whole family does together</li>
+<li>Check in regularly — as children grow and technology changes, the plan needs updating</li></ul>
+<div class="highlight-box"><strong>💡 The Core Message</strong><p>Technology is a tool for life, not life itself. The goal is to make sure it serves your family's values — not the other way around.</p></div>`
+    },
+    {
+      title: 'The Future Your Child Will Grow Into',
+      videoId: 'eFTLKWw542g',
+      body: `<div class="lesson-content-tag">Lesson 15 · Future</div><h2>The Future Your Child Will Grow Into</h2>
+<p>The children growing up today will spend their careers in a world radically transformed by AI. Understanding what that world might look like helps you support your child's preparation.</p>
+<h4>What We Can Expect</h4><ul>
+<li>Many jobs of the future do not exist yet — preparing for adaptability matters more than preparing for specific careers</li>
+<li>AI literacy will be a baseline requirement across virtually all professions</li>
+<li>The skills that will be most valued are those AI cannot replicate — creativity, empathy, judgment, communication</li></ul>
+<h4>How to Prepare Your Child</h4><ul>
+<li>Encourage curiosity and the ability to learn new things quickly</li>
+<li>Nurture the uniquely human skills — arts, social connection, physical engagement with the world</li>
+<li>Help them develop a healthy relationship with technology: as a tool they control, not a force that controls them</li></ul>`
+    },
+    {
+      title: 'AI and Special Educational Needs',
+      videoId: 'YkGFqZF_QxA',
+      body: `<div class="lesson-content-tag">Lesson 16 · Inclusion</div><h2>AI and Special Educational Needs</h2>
+<p>AI tools offer significant potential to support children with special educational needs — removing barriers to learning and communication that previously seemed insurmountable.</p>
+<h4>AI Tools for Specific Needs</h4><ul>
+<li><strong>Dyslexia</strong> — Text-to-speech tools, AI reading assistants, and grammar support</li>
+<li><strong>ADHD</strong> — AI planning and scheduling tools, distraction-free writing environments</li>
+<li><strong>Autism</strong> — AI social skills practice tools and communication aids</li>
+<li><strong>Vision and hearing impairments</strong> — AI-powered captioning, image description, and screen reader integration</li></ul>
+<div class="highlight-box"><strong>💡 Important Note</strong><p>AI tools work best as a supplement to specialised human support, not a replacement for it. Always consult with your child's support team before introducing new tools.</p></div>`
+    },
+    {
+      title: 'Your Family AI Action Plan',
+      videoId: 'FNGgXNqTz60',
+      body: `<div class="lesson-content-tag">Lesson 17 · Action Plan</div><h2>Your Family AI Action Plan</h2>
+<p>You have now completed AI for Parents and Families. Here is a practical action plan to take forward.</p>
+<h4>This Week</h4><ul>
+<li>Have a family conversation about which AI tools everyone is using</li>
+<li>Review app permissions on your children's devices</li>
+<li>Check your children's social media privacy settings together</li></ul>
+<h4>This Month</h4><ul>
+<li>Create a family screen time agreement that everyone signs</li>
+<li>Set up parental controls and monitoring tools appropriate to your children's ages</li>
+<li>Designate at least one regular device-free family activity per week</li></ul>
+<h4>Ongoing</h4><ul>
+<li>Keep the conversation going — check in regularly about what your children are seeing and experiencing online</li>
+<li>Stay curious — AI is changing fast, and learning alongside your children is more powerful than pretending to have all the answers</li></ul>
+<div class="highlight-box"><strong>💡 Final Message</strong><p>The fact that you completed this course means your children have a parent who cares about preparing them well for the world they are growing into. That matters more than any specific tool or technique.</p></div>`
+    }
+  ]
+};
+
+// ══════════════════════════════════════════════
+//  LESSON VIEWER — FIXED VERSION
+// ══════════════════════════════════════════════
+let activeCourseId = null;
+let activeLessonIndex = 0;
+let completedLessonsLocal = [];
+
+// ✅ FIXED: no longer passes enrollments as a string — uses global cachedEnrollments
+function openLessonViewer(courseId) {
+  const course = COURSES_DATA.find(c => c.id === courseId);
+  if (!course) return;
+
+  activeCourseId = courseId;
+  const enr = cachedEnrollments.find(e => e.courseId === courseId);
+  completedLessonsLocal = enr ? [...enr.completedLessons] : [];
+  activeLessonIndex = completedLessonsLocal.length > 0
+    ? Math.min(completedLessonsLocal.length, (LESSON_CONTENT[courseId]?.length || 1) - 1)
+    : 0;
+
+  document.getElementById('lCourseIcon').textContent = course.icon;
+  document.getElementById('lCourseTitle').textContent = course.title;
+  document.getElementById('lCourseTag').textContent = course.tag;
+
+  renderLessonSidebar(courseId);
+  showLesson(courseId, activeLessonIndex);
+  document.getElementById('lessonOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLessonViewer() {
+  document.getElementById('lessonOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+  if (currentUser) {
+    apiFetch('/auth/me').then(data => {
+      cachedEnrollments = data.enrollments || [];
+      renderCourses(cachedEnrollments);
+    }).catch(() => {});
+  }
+}
+
+function renderLessonSidebar(courseId) {
+  const lessons = LESSON_CONTENT[courseId] || [];
+  const list = document.getElementById('lessonList');
+  list.innerHTML = lessons.map((l, i) => {
+    const isDone = completedLessonsLocal.includes(i);
+    const isActive = i === activeLessonIndex;
+    return `<div class="lesson-item ${isActive ? 'active' : ''} ${isDone ? 'completed' : ''}" onclick="showLesson('${courseId}', ${i})">
+      <div class="lesson-num">${isDone ? '✓' : i + 1}</div>
+      <div class="lesson-item-title">${l.title}</div>
+    </div>`;
+  }).join('');
+}
+
+function showLesson(courseId, index) {
+  const lessons = LESSON_CONTENT[courseId] || [];
+  if (index < 0 || index >= lessons.length) return;
+  activeLessonIndex = index;
+  const lesson = lessons[index];
+
+  // Build content with YouTube video embedded below the text
+  const ytHtml = lesson.videoId ? `
+    <div style="margin-top: 1.5rem;">
+      <div class="yt-label">Watch: Related Video</div>
+      <div class="yt-embed-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/${lesson.videoId}?rel=0&modestbranding=1"
+          title="YouTube video for ${lesson.title}"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>` : '';
+
+  document.getElementById('lessonContent').innerHTML = lesson.body + ytHtml;
+
+  // Update sidebar
+  document.querySelectorAll('.lesson-item').forEach((el, i) => {
+    el.classList.toggle('active', i === index);
+  });
+
+  // Update progress bar
+  const total = lessons.length;
+  const done = completedLessonsLocal.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('lProgressLabel').textContent = `${done} / ${total} lessons`;
+  document.getElementById('lProgressPct').textContent = pct + '%';
+  document.getElementById('lBarFill').style.width = pct + '%';
+
+  // Nav buttons
+  const prevBtn = document.getElementById('lPrevBtn');
+  const nextBtn = document.getElementById('lNextBtn');
+  const badge = document.getElementById('lCompleteBadge');
+  prevBtn.style.visibility = index === 0 ? 'hidden' : 'visible';
+  const alreadyDone = completedLessonsLocal.includes(index);
+  const allDone = done >= total;
+  if (allDone) {
+    nextBtn.style.display = 'none'; badge.style.display = 'flex';
+  } else {
+    nextBtn.style.display = 'block'; badge.style.display = 'none';
+    nextBtn.textContent = alreadyDone
+      ? (index < lessons.length - 1 ? 'Next Lesson →' : '✅ All Done!')
+      : (index < lessons.length - 1 ? 'Mark Complete & Next →' : 'Mark Complete ✅');
+  }
+  document.getElementById('lessonContent').scrollTop = 0;
+}
+
+async function navigateLesson(direction) {
+  const lessons = LESSON_CONTENT[activeCourseId] || [];
+  if (!completedLessonsLocal.includes(activeLessonIndex)) {
+    completedLessonsLocal.push(activeLessonIndex);
+    const items = document.querySelectorAll('.lesson-item');
+    if (items[activeLessonIndex]) {
+      items[activeLessonIndex].classList.add('completed');
+      items[activeLessonIndex].querySelector('.lesson-num').textContent = '✓';
+    }
+    if (currentUser) {
+      try {
+        await apiFetch(`/courses/${activeCourseId}/progress`, {
+          method: 'POST', body: JSON.stringify({ lessonIndex: activeLessonIndex })
+        });
+      } catch (e) { console.log('Progress save failed:', e.message); }
+    }
+  }
+  const nextIndex = activeLessonIndex + direction;
+  if (nextIndex >= 0 && nextIndex < lessons.length) {
+    showLesson(activeCourseId, nextIndex);
+    renderLessonSidebar(activeCourseId);
+  } else if (nextIndex >= lessons.length) {
+    showLesson(activeCourseId, activeLessonIndex);
+    renderLessonSidebar(activeCourseId);
+    toast('🏆 Course complete! Well done!', 'success');
+  }
+}
+
+// ══════════════════════════════════════════════
+//  BOOT
+// ══════════════════════════════════════════════
+init();
+</script>
+</body>
+</html>
